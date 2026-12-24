@@ -1,0 +1,19 @@
+---
+import Container from "./Container.astro";
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<Container class="grid gap-8 pt-16 pb-16 md:pt-28 md:pb-24 lg:grid-cols-12">
+  <h1 class="font-sans text-display font-extrabold text-oxblood motion-safe:animate-rise lg:col-span-10">
+    {title}
+  </h1>
+  <div
+    class="flex max-w-[44ch] flex-col items-start gap-6 text-lead motion-safe:animate-rise lg:col-span-6 lg:col-start-7"
+    style="--delay: 120ms"
+  >
+    <slot />
+  </div>
+</Container>

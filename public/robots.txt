@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rebeckaahvenniemi.com/sitemap-index.xml

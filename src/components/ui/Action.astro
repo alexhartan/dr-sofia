@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  variant?: "solid" | "line";
+}
+const { href, variant = "solid" } = Astro.props;
+const styles = {
+  solid: "bg-(--action-bg,var(--color-oxblood)) px-6 text-(--action-fg,var(--color-white)) hover:opacity-85",
+  line: "underline decoration-1 underline-offset-8 hover:decoration-3",
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-flex min-h-12 items-center font-sans text-note font-semibold transition duration-200 ease-settle",
+    styles[variant],
+  ]}
+>
+  <slot />
+</a>

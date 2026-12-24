@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #1f0a0f;
+  --color-muted: #6f565b;
+  --color-rule: #e2cfd1;
+  --color-oxblood: #470b18;
+  --color-blush: #f4b9bd;
+
+  --font-sans: var(--font-schibsted);
+  --font-serif: var(--font-newsreader);
+
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.5;
+  --text-body: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-body--line-height: 1.55;
+  --text-lead: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-lead--line-height: 1.35;
+  --text-title: clamp(1.625rem, 1.2rem + 1.9vw, 3rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.025em;
+  --text-statement: clamp(2rem, 1.3rem + 3vw, 4.25rem);
+  --text-statement--line-height: 1.08;
+  --text-statement--letter-spacing: -0.03em;
+  --text-display: clamp(2.875rem, 1.3rem + 6.6vw, 8.5rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.04em;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+  --spacing-section: clamp(5rem, 11vw, 11rem);
+  --container-page: 100rem;
+
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --animate-rise: rise 700ms var(--ease-settle) var(--delay, 0ms) backwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-oxblood);
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes read {
+  from {
+    opacity: 0.2;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 300ms;
+  }
+  @supports (animation-timeline: view()) {
+    .read-along {
+      view-timeline: --read block;
+    }
+    .read-along span {
+      animation: read linear both;
+    }
+    .read-along > span {
+      animation-timeline: --read;
+      animation-range: cover calc(22% + var(--i) * 34%) cover calc(30% + var(--i) * 34%);
+    }
+    .settle {
+      animation: settle linear both;
+    }
+    img.settle {
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

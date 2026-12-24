@@ -1,0 +1,25 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "../../assets/portrait.jpg";
+interface Props {
+  priority?: boolean;
+}
+const { priority = false } = Astro.props;
+---
+
+<figure>
+  <div class="overflow-hidden">
+    <Picture
+      src={portrait}
+      alt="Rebecka Sofia Ahvenniemi seated at a table in a dark blazer and white shirt, looking into the camera"
+      formats={["avif", "webp"]}
+      widths={[400, 640, 1000]}
+      sizes="(min-width: 64rem) 42vw, 92vw"
+      quality={78}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : "auto"}
+      class:list={["h-auto w-full", !priority && "settle"]}
+    />
+  </div>
+  <figcaption class="pt-3 font-sans text-note text-muted">Photo: Monika Kolstad</figcaption>
+</figure>

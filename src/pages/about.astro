@@ -1,0 +1,93 @@
+---
+import site from "../content/site.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/ui/Container.astro";
+import Action from "../components/ui/Action.astro";
+import Portrait from "../components/sections/Portrait.astro";
+
+const education = [
+  { year: "Since 2022", title: "Artistic Research Fellow", place: "Norwegian Academy of Music, Oslo" },
+  { year: "2022 to 2025", title: "Bachelor’s degree in psychology", place: "University of Oslo" },
+  { year: "2021", title: "Ph.D. in philosophical aesthetics", place: "University of Helsinki" },
+  { year: "2013", title: "Master’s degree in composition", place: "The Grieg Academy, University of Bergen" },
+  { year: "2010", title: "Master’s degree in philosophy", place: "University of Bergen" },
+];
+const roles = [
+  { year: "2020 to 2023", title: "Member of the board", place: "Arts Council Norway" },
+  { year: "2016 to 2021", title: "Board member", place: "Bergen Philharmonic Orchestra" },
+  { year: "2013 to 2018", title: "Board member", place: "Norsk Komponistforening" },
+];
+const lists = [
+  { id: "education", title: "Education and research", items: education },
+  { id: "roles", title: "Selected roles", items: roles },
+];
+---
+
+<BaseLayout
+  title="About Rebecka Sofia Ahvenniemi | Dr. Sofia"
+  description="Rebecka Sofia Ahvenniemi is a philosopher, composer and writer working across critical theory, psychology and contemporary culture."
+>
+  <Container class="grid gap-12 pt-12 pb-section md:pt-20 lg:grid-cols-12">
+    <div class="flex flex-col gap-10 lg:col-span-7 lg:row-start-1">
+      <h1 class="font-sans text-display font-extrabold text-oxblood motion-safe:animate-rise">
+        Philosopher, composer, writer
+      </h1>
+      <div class="flex max-w-[58ch] flex-col gap-6">
+        <p class="text-lead">
+          {site.fullName} works at the intersection of critical theory, psychology and contemporary culture.
+        </p>
+        <p>
+          Having spent more than fifteen years navigating high-prestige artistic and academic institutions,
+          she has studied firsthand how hierarchies operate, and how unspoken rules sometimes protect
+          dysfunctional patterns.
+        </p>
+        <p>
+          She holds a Ph.D. in philosophy, a second doctoral degree in musical composition (currently under
+          evaluation), and a Bachelor’s degree in psychology focusing on dark personality traits as
+          institutionalized norms.
+        </p>
+        <p>
+          Today, she takes a public-facing approach, developing her thinking in dialogue with a wider audience
+          through video essays, writing, philosophical consultations and public speaking.
+        </p>
+        <p>
+          Her work examines social blind spots and institutional or familial dysfunction. While mainstream
+          culture often pathologizes angst, she approaches it as a productive force that reveals hidden
+          friction in social life and pushes toward deeper existential questions.
+        </p>
+        <p>She values non-pretension and aims to build spaces where no topic is off-limits.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-5">
+      <Portrait priority />
+    </div>
+  </Container>
+  {lists.map(({ id, title, items }) => (
+    <section class="pb-section" aria-labelledby={id}>
+      <Container class="grid gap-8 lg:grid-cols-12">
+        <h2 id={id} class="font-sans text-lead font-bold text-oxblood lg:col-span-4">
+          {title}
+        </h2>
+        <dl class="border-b border-rule lg:col-span-8">
+          {items.map((item) => (
+            <div class="grid gap-1 border-t border-rule py-5 md:grid-cols-[10rem_1fr]">
+              <dt class="pt-1 font-sans text-note text-muted">{item.year}</dt>
+              <dd>
+                <strong class="block font-sans font-bold">{item.title}</strong>
+                {item.place}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
+    </section>
+  ))}
+  <section class="bg-blush py-section text-oxblood" aria-labelledby="contact">
+    <Container class="flex flex-col items-start gap-8">
+      <h2 id="contact" class="max-w-[18ch] font-sans text-statement font-bold">
+        Invite her to speak, or start a conversation
+      </h2>
+      <Action href={`mailto:${site.email}`}>Write to Dr. Sofia</Action>
+    </Container>
+  </section>
+</BaseLayout>

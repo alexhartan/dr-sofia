@@ -1,0 +1,19 @@
+---
+import art from "../../assets/art/dialogue.svg?url";
+import Action from "../ui/Action.astro";
+import Container from "../ui/Container.astro";
+---
+
+<section class="bg-blush text-oxblood">
+  <img src={art} alt="" width="1600" height="760" loading="lazy" class="h-auto w-full" />
+  <Container class="grid gap-8 py-16 md:py-24 lg:grid-cols-12">
+    <h2 class="font-sans text-statement font-bold lg:col-span-6">One conversation, one to one</h2>
+    <div class="flex max-w-[46ch] flex-col items-start gap-6 lg:col-span-5 lg:col-start-8">
+      <p>
+        For complex dynamics, institutional friction, taboo topics, or simply reconsidering what comes next.
+        Structural clarity, and a calm space to think.
+      </p>
+      <Action href="/consultations/">About consultations</Action>
+    </div>
+  </Container>
+</section>

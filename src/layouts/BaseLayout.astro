@@ -1,0 +1,70 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import site from "../content/site.json";
+import Header from "../components/sections/Header.astro";
+import Footer from "../components/sections/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+  dark?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = "/og.png",
+  canonical = new URL(Astro.url.pathname, Astro.site).href,
+  dark = false,
+} = Astro.props;
+const imageUrl = new URL(image, Astro.site).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.fullName,
+  alternateName: site.name,
+  url: Astro.site?.href,
+  jobTitle: ["Philosopher", "Composer", "Writer"],
+  sameAs: [site.youtube],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content={dark ? "#470b18" : "#ffffff"} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-schibsted" preload />
+    <Font cssVariable="--font-newsreader" preload />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="bg-white font-serif text-body text-ink antialiased">
+    <a
+      href="#content"
+      class="sr-only z-20 bg-blush p-4 font-sans text-note text-oxblood focus:not-sr-only focus:absolute"
+    >
+      Skip to content
+    </a>
+    <Header dark={dark} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

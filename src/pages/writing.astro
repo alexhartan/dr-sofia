@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/ui/Container.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import WritingIndex from "../components/sections/WritingIndex.astro";
+
+const groups = [
+  { id: "notes", title: "Essays and notes" },
+  { id: "research", title: "Peer reviewed" },
+  { id: "press", title: "Articles" },
+] as const;
+---
+
+<BaseLayout
+  title="Writing | Dr. Sofia"
+  description="Essays, peer-reviewed research and press articles by Rebecka Sofia Ahvenniemi on philosophy, music and critical theory."
+>
+  <PageIntro title="Writing">
+    <p>Essays, research and criticism, on music, language, estrangement and the institutions around them.</p>
+  </PageIntro>
+  <div class="flex flex-col gap-section overflow-hidden pb-section">
+    {groups.map(({ id, title }) => (
+      <section aria-labelledby={id}>
+        <Container>
+          <h2 id={id} class="pb-8 font-sans text-lead font-bold text-oxblood">
+            {title}
+          </h2>
+          <WritingIndex group={id} />
+        </Container>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

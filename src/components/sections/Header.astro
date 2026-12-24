@@ -1,0 +1,32 @@
+---
+import site from "../../content/site.json";
+import Container from "../ui/Container.astro";
+interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<header class:list={["relative z-10 font-sans", dark ? "bg-oxblood text-white" : "text-ink"]}>
+  <Container class="flex flex-wrap items-center justify-between gap-x-8 py-3 md:py-5">
+    <a href="/" class="flex min-h-11 items-center text-xl font-extrabold tracking-tight">
+      {site.name}
+    </a>
+    <nav aria-label="Main" class="-mx-1 max-sm:w-full sm:-mx-2">
+      <ul class="flex justify-between text-note font-medium sm:gap-4">
+        {site.nav.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={path === href ? "page" : undefined}
+              class="flex min-h-11 items-center px-1 whitespace-nowrap sm:px-2 decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </Container>
+</header>

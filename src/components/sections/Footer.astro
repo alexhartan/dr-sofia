@@ -1,0 +1,32 @@
+---
+import site from "../../content/site.json";
+import Container from "../ui/Container.astro";
+---
+
+<footer class="bg-oxblood text-white">
+  <Container class="grid gap-12 py-16 md:grid-cols-2 md:py-24">
+    <p class="max-w-[16ch] font-sans text-statement font-bold text-blush">
+      A space where no topic is off-limits.
+    </p>
+    <div class="flex flex-col justify-end gap-8 font-sans text-note md:items-end md:text-right">
+      <ul class="flex flex-col md:items-end">
+        <li>
+          <a
+            href={`mailto:${site.email}`}
+            class="flex min-h-11 items-center underline-offset-8 hover:underline"
+          >
+            {site.email}
+          </a>
+        </li>
+        <li>
+          <a href={site.youtube} class="flex min-h-11 items-center underline-offset-8 hover:underline">
+            YouTube
+          </a>
+        </li>
+      </ul>
+      <p class="text-blush">
+        © {new Date().getFullYear()} {site.fullName}
+      </p>
+    </div>
+  </Container>
+</footer>

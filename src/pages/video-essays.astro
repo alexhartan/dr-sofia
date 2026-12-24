@@ -1,0 +1,26 @@
+---
+import site from "../content/site.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/ui/Container.astro";
+import Action from "../components/ui/Action.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import VideoIndex from "../components/sections/VideoIndex.astro";
+---
+
+<BaseLayout
+  title="Video essays | Dr. Sofia"
+  description="Video essays by Dr. Sofia on hidden power plays of language, institutional gaslighting and sophisticated manipulation."
+>
+  <PageIntro title="Video essays">
+    <p>Decoding hidden power plays of language, institutional gaslighting and sophisticated manipulation.</p>
+    <Action href={site.youtube}>Visit the YouTube channel</Action>
+  </PageIntro>
+  <section class="overflow-hidden pb-section" aria-labelledby="list">
+    <Container>
+      <h2 id="list" class="sr-only">
+        All video essays
+      </h2>
+      <VideoIndex />
+    </Container>
+  </section>
+</BaseLayout>

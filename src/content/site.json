@@ -1,0 +1,24 @@
+{
+  "name": "Dr. Sofia",
+  "fullName": "Rebecka Sofia Ahvenniemi",
+  "email": "rebecka.ahvenniemi@gmail.com",
+  "youtube": "https://www.youtube.com/@DrSofiaMedia",
+  "nav": [
+    {
+      "label": "Video essays",
+      "href": "/video-essays/"
+    },
+    {
+      "label": "Writing",
+      "href": "/writing/"
+    },
+    {
+      "label": "Consultations",
+      "href": "/consultations/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    }
+  ]
+}

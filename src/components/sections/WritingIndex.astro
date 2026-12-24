@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import IndexRow from "../ui/IndexRow.astro";
+interface Props {
+  group: "notes" | "research" | "press";
+}
+const { group } = Astro.props;
+const items = (await getCollection("writings", ({ data }) => data.group === group)).sort(
+  (a, b) => b.data.year - a.data.year || a.id.localeCompare(b.id),
+);
+---
+
+<ul class="border-b border-rule">
+  {items.map(({ data }) => (
+    <IndexRow
+      href={data.url}
+      title={data.title}
+      lang={data.lang}
+      meta={[data.source === "Website" ? null : data.source, data.year, data.lang === "no" && "In Norwegian"]
+        .filter(Boolean)
+        .join(", ")}
+    />
+  ))}
+</ul>
