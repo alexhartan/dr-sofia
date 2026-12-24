@@ -37,10 +37,8 @@ def build(out, vb, figs, step, ink, paper, width, delay):
             pt = np.round(pt, 1); r = pt - prev; prev = pt
             d += f'{r[0]:g} {r[1]:.1f} '
         body.append(f'<path style="transform-origin:0 {y:.0f}px;animation-delay:{delay + i * 14}ms" d="{d.strip()}"/>')
-    css = f'path{{fill:{paper};stroke:{ink};stroke-width:{width};stroke-linejoin:round;vector-effect:non-scaling-stroke;animation:r 1.4s cubic-bezier(.2,.7,.1,1) backwards}}@keyframes r{{from{{transform:scaleY(0)}}}}@media(prefers-reduced-motion:reduce){{path{{animation:none}}}}'
+    css = f'path{{fill:{paper};stroke:{ink};stroke-width:{width};stroke-linejoin:round;vector-effect:non-scaling-stroke;animation:r 1.4s cubic-bezier(.2,.7,.1,1) backwards}}@keyframes r{{from{{transform:scaleY(0)}}}}svg:target *{{animation:none!important}}'
     css = css.replace('transform:scaleY(0)', 'transform:scaleY(.001)')
-    open(out, 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} {y0} {w} {h}" preserveAspectRatio="xMidYMid slice"><style>{css}</style><rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="{paper}"/>{"".join(body)}</svg>')
-INK, PAPER = '#f4b9bd', '#470b18'
-build('src/assets/art/hero.svg', (0, 0, 1600, 1000), [(1130, 70, 1240, False)], 10, INK, PAPER, 1.5, 150)
-build('src/assets/art/hero-portrait.svg', (0, 0, 600, 1000), [(300, 24, 760, False)], 8.5, INK, PAPER, 1.4, 150)
+    open(out, 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} {y0} {w} {h}" id="still" preserveAspectRatio="xMidYMid slice"><style>{css}</style><rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="{paper}"/>{"".join(body)}</svg>')
+INK, PAPER = '#c3e0db', '#04383a'
 build('src/assets/art/dialogue.svg', (0, 0, 1600, 760), [(400, 50, 900, True), (1200, 50, 900, False)], 10, PAPER, INK, 1.5, 0)

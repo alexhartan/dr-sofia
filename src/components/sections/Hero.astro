@@ -6,26 +6,35 @@ import Action from "../ui/Action.astro";
 import Container from "../ui/Container.astro";
 ---
 
-<section class="relative isolate flex min-h-[calc(100svh-6.5rem)] flex-col justify-end overflow-hidden bg-oxblood text-white [--action-bg:var(--color-blush)] [--action-fg:var(--color-oxblood)] md:min-h-[calc(100svh-5.25rem)] lg:justify-center">
-  <picture>
-    <source media="(min-width: 64rem)" srcset={wide} width="1600" height="1000" />
-    <img
-      src={tall}
-      alt=""
-      width="600"
-      height="1000"
-      fetchpriority="high"
-      class="absolute inset-0 -z-10 size-full object-cover object-top lg:object-right"
-    />
-  </picture>
-  <div class="absolute inset-0 -z-10 bg-linear-to-t from-oxblood from-45% to-transparent to-75% lg:bg-linear-to-r lg:from-40% lg:to-70% xl:from-30% xl:to-60%"></div>
-  <Container class="flex flex-col items-start gap-8 pt-72 pb-12 md:pb-16 lg:pt-16">
-    <h1 class="max-w-[9ch] font-sans text-display font-extrabold motion-safe:animate-rise">
-      No topic is off-limits
+<section class="relative isolate overflow-hidden bg-spruce text-white [--action-bg:var(--color-white)] [--action-fg:var(--color-spruce)] lg:flex lg:min-h-[calc(100svh-5.25rem)] lg:items-center">
+  <div class="relative -z-10 lg:absolute lg:inset-0">
+    <picture>
+      <source
+        media="(min-width: 64rem) and (prefers-reduced-motion: reduce)"
+        srcset={`${wide}#still`}
+        width="1600"
+        height="1000"
+      />
+      <source media="(min-width: 64rem)" srcset={wide} width="1600" height="1000" />
+      <source media="(prefers-reduced-motion: reduce)" srcset={`${tall}#still`} />
+      <img
+        src={tall}
+        alt="A labyrinth sunk below a field of straight lines. A red thread follows the path, then cuts through the walls to the center."
+        width="600"
+        height="540"
+        fetchpriority="high"
+        class="h-auto w-full lg:size-full lg:object-cover lg:object-right-top"
+      />
+    </picture>
+    <div class="absolute inset-0 bg-linear-to-t from-spruce to-transparent to-12% lg:bg-linear-to-r lg:from-38% lg:to-62% xl:from-32% xl:to-56%"></div>
+  </div>
+  <Container class="flex flex-col items-start gap-6 pt-4 pb-12 md:pb-16 lg:py-8 xl:gap-7">
+    <h1 class="max-w-[10ch] font-sans text-display font-extrabold motion-safe:animate-rise">
+      Break the surface of normal
     </h1>
-    <p class="max-w-[34ch] text-lead motion-safe:animate-rise" style="--delay: 120ms">
-      {site.fullName} is a philosopher, composer and writer. She studies the unspoken rules that hold
-      hierarchies, institutions and families in place.
+    <p class="max-w-[32ch] text-lead motion-safe:animate-rise" style="--delay: 120ms">
+      Philosopher and composer {site.fullName} explores the cultural unconscious: the norms we follow without
+      noticing, and the angst that gives them away.
     </p>
     <div class="flex flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-rise" style="--delay: 240ms">
       <Action href="/video-essays/">Watch the video essays</Action>

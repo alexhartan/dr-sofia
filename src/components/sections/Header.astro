@@ -9,7 +9,7 @@ const { dark = false } = Astro.props;
 const current = Astro.url.pathname;
 ---
 
-<header class:list={["relative z-10 font-sans", dark ? "bg-oxblood text-white" : "text-ink"]}>
+<header class:list={["relative z-10 font-sans", dark ? "bg-spruce text-white" : "text-ink"]}>
   <Container class="flex flex-wrap items-center justify-between gap-x-8 py-3 md:py-5">
     <a href={path("/")} class="flex min-h-11 items-center text-xl font-extrabold tracking-tight">
       {site.name}
@@ -21,7 +21,10 @@ const current = Astro.url.pathname;
             <a
               href={path(href)}
               aria-current={current === path(href) ? "page" : undefined}
-              class="flex min-h-11 items-center px-1 whitespace-nowrap sm:px-2 decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+              class:list={[
+                "flex min-h-11 items-center px-1 whitespace-nowrap sm:px-2 decoration-3 underline-offset-8 hover:underline aria-[current=page]:underline",
+                dark ? "decoration-white" : "decoration-oxblood",
+              ]}
             >
               {label}
             </a>

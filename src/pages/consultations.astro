@@ -1,5 +1,5 @@
 ---
-import art from "../assets/art/dialogue.svg?url";
+import DialogueArt from "../components/ui/DialogueArt.astro";
 import site from "../content/site.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/ui/Container.astro";
@@ -21,10 +21,10 @@ const mail = `mailto:${site.email}?subject=Consultation`;
     </p>
     <Action href={mail}>Book a consultation</Action>
   </PageIntro>
-  <img src={art} alt="" width="1600" height="760" class="h-auto w-full" />
+  <DialogueArt loading="eager" />
   <section class="py-section" aria-labelledby="topics">
     <Container class="grid gap-12 lg:grid-cols-12">
-      <h2 id="topics" class="font-sans text-lead font-bold text-oxblood lg:col-span-4">
+      <h2 id="topics" class="font-sans text-lead font-bold text-spruce lg:col-span-4">
         Reasons to talk
       </h2>
       <ul class="border-b border-rule lg:col-span-8">
@@ -34,7 +34,7 @@ const mail = `mailto:${site.email}?subject=Consultation`;
       </ul>
     </Container>
   </section>
-  <section class="bg-blush py-section text-oxblood" aria-labelledby="scope">
+  <section class="bg-mist py-section text-spruce" aria-labelledby="scope">
     <Container class="grid gap-12 lg:grid-cols-12">
       <h2 id="scope" class="font-sans text-statement font-bold lg:col-span-6">
         Clarity, without the clichés

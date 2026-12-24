@@ -1,0 +1,12 @@
+---
+import art from "../../assets/art/dialogue.svg?url";
+interface Props {
+  loading?: "eager" | "lazy";
+}
+const { loading = "lazy" } = Astro.props;
+---
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={`${art}#still`} />
+  <img src={art} alt="" width="1600" height="760" loading={loading} class="h-auto w-full" />
+</picture>

@@ -3,11 +3,12 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ink: #1f0a0f;
-  --color-muted: #6f565b;
-  --color-rule: #e2cfd1;
-  --color-oxblood: #470b18;
-  --color-blush: #f4b9bd;
+  --color-ink: #071c1d;
+  --color-muted: #4d6564;
+  --color-rule: #cddcd9;
+  --color-spruce: #04383a;
+  --color-mist: #c3e0db;
+  --color-oxblood: #7a1226;
 
   --font-sans: var(--font-schibsted);
   --font-serif: var(--font-newsreader);
@@ -48,8 +49,8 @@
     scroll-behavior: smooth;
   }
   ::selection {
-    background: var(--color-blush);
-    color: var(--color-oxblood);
+    background: var(--color-oxblood);
+    color: var(--color-white);
   }
   :focus-visible {
     outline: 3px solid currentColor;
