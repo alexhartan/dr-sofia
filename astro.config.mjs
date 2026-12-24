@@ -3,7 +3,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://rebeckaahvenniemi.com',
+  site: process.env.SITE_ORIGIN || 'https://rebeckaahvenniemi.com',
+  base: process.env.SITE_BASE || '/',
   output: 'static',
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [sitemap()],

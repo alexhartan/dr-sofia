@@ -1,4 +1,5 @@
 ---
+import { path } from "../lib/path";
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import site from "../content/site.json";
@@ -20,13 +21,13 @@ const {
   canonical = new URL(Astro.url.pathname, Astro.site).href,
   dark = false,
 } = Astro.props;
-const imageUrl = new URL(image, Astro.site).href;
+const imageUrl = new URL(path(image), Astro.site).href;
 const schema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.fullName,
   alternateName: site.name,
-  url: Astro.site?.href,
+  url: new URL(path("/"), Astro.site).href,
   jobTitle: ["Philosopher", "Composer", "Writer"],
   sameAs: [site.youtube],
 };
@@ -40,8 +41,8 @@ const schema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={path("/favicon.svg")} type="image/svg+xml" />
+    <link rel="sitemap" href={path("/sitemap-index.xml")} />
     <meta name="theme-color" content={dark ? "#470b18" : "#ffffff"} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
