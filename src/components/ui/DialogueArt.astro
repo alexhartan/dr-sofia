@@ -1,12 +1,33 @@
 ---
-import art from "../../assets/art/dialogue.svg?url";
-interface Props {
-  loading?: "eager" | "lazy";
-}
-const { loading = "lazy" } = Astro.props;
+import { round } from "../../lib/keyframes";
+const CENTER = 800;
+const LEVEL = 280;
+const lines = Array.from({ length: 8 }, (_, i) => {
+  const rest = CENTER - 90 - i * 85;
+  return { rest, pull: CENTER - 62 - i * 17 - rest };
+});
 ---
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={`${art}#still`} />
-  <img src={art} alt="" width="1600" height="760" loading={loading} class="h-auto w-full" />
-</picture>
+<svg
+  viewBox="0 0 1600 560"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  class="h-72 w-full fill-none stroke-spruce stroke-[1.5] md:h-96 lg:h-140"
+>
+  {[1, -1].map((side) =>
+    [1, -1].map((half) => (
+      <g transform={`translate(${CENTER} ${LEVEL}) scale(${side} ${half}) translate(${-CENTER} 0)`}>
+        {lines.map(({ rest, pull }) => (
+          <g transform={`translate(${rest} 0)`}>
+            <path
+              class="meet"
+              vector-effect="non-scaling-stroke"
+              d={`M0 900V270C0 120 ${round(pull * 0.42)} 46 ${round(pull)} 12`}
+            />
+          </g>
+        ))}
+      </g>
+    )),
+  )}
+  <circle class="fill-spruce" cx={CENTER} cy={LEVEL} r="11" stroke="none" />
+</svg>

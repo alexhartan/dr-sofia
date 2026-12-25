@@ -91,6 +91,12 @@
   }
 }
 
+@keyframes meet {
+  from {
+    transform: scaleX(0.001);
+  }
+}
+
 @keyframes settle {
   from {
     transform: scale(1.12);
@@ -111,6 +117,9 @@
     animation: idea 1200ms linear backwards;
   }
   @supports (animation-timeline: view()) {
+    svg:has(.meet) {
+      view-timeline: --dialogue block;
+    }
     .pursuit {
       --fall-end: 74%;
       position: relative;
@@ -161,6 +170,13 @@
     span.pursuit-word {
       animation-timeline: --pursuit;
       animation-range: contain calc(var(--i) * 62%) contain calc(var(--i) * 62% + 6%);
+    }
+    .meet {
+      animation: meet var(--ease-settle) both;
+    }
+    path.meet {
+      animation-timeline: --dialogue;
+      animation-range: entry 30% cover 55%;
     }
     .settle {
       animation: settle linear both;
