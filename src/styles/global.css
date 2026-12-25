@@ -52,7 +52,10 @@
   --text-display--letter-spacing: -0.025em;
 
   --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
-  --spacing-half-gutter: calc(var(--spacing-gutter) / 2);
+  --spacing-page-edge: max(
+    var(--spacing-gutter),
+    calc(50% - var(--container-page) / 2 + var(--spacing-gutter))
+  );
   --spacing-section: clamp(5rem, 11vw, 11rem);
   --container-page: 100rem;
 
@@ -123,9 +126,24 @@
   }
 }
 
+@property --read {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --read-eased {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @keyframes read {
   from {
-    opacity: 0.1;
+    --read: 0;
+  }
+  to {
+    --read: 1;
   }
 }
 
@@ -193,12 +211,19 @@
       animation-timeline: --unmask;
       animation-range: contain 0% contain 97%;
     }
-    .read-word {
+    .unmask-cover {
       animation: read linear both;
     }
-    span.read-word {
+    div.unmask-cover {
       animation-timeline: --unmask;
-      animation-range: contain calc(var(--i) * 84%) contain calc(var(--i) * 84% + 6%);
+      animation-range: contain 0% contain 100%;
+    }
+    .read {
+      --read-eased: var(--read);
+      transition: --read-eased 1000ms var(--ease-settle);
+    }
+    .read-word {
+      opacity: clamp(0.1, 0.1 + 30 * (var(--read-eased) - var(--i) * 0.84), 1);
     }
     .meet {
       animation: meet var(--ease-settle) both;
