@@ -7,12 +7,16 @@
   --color-muted: #4d6564;
   --color-rule: #cddcd9;
   --color-spruce: #04383a;
+  --color-lagoon: #2b7d76;
   --color-mist: #c3e0db;
   --color-oxblood: #a3182f;
 
   --font-sans: var(--font-schibsted);
   --font-serif: var(--font-newsreader);
 
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.08em;
   --text-note: 0.9375rem;
   --text-note--line-height: 1.5;
   --text-body: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
