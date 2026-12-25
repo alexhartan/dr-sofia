@@ -116,7 +116,7 @@
 
 @keyframes read {
   from {
-    color: color-mix(in srgb, var(--color-black) 50%, transparent);
+    opacity: 0.1;
   }
 }
 
@@ -170,6 +170,9 @@
     .unmask-reveal {
       position: sticky;
       top: 0;
+    }
+    .unmask-cover {
+      pointer-events: auto;
     }
     .unmask:has(.unmask-reveal :focus-visible) .unmask-cover {
       visibility: hidden;

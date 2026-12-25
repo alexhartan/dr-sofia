@@ -8,7 +8,7 @@ const words = Astro.props.text.split(" ");
 ---
 
 <section class="relative flex h-svh flex-col gap-8 bg-spruce pt-8 pb-half-gutter text-white lg:pt-[calc(5rem*2/3)]">
-  <Container>
+  <Container class="relative z-10">
     <p class="max-w-[24ch] font-sans text-manifesto font-medium">
       {words.map((word, i) => (
         <Fragment>
