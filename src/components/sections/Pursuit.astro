@@ -7,9 +7,9 @@ interface Props {
 const words = Astro.props.text.split(" ");
 ---
 
-<section class="relative flex h-svh flex-col gap-8 bg-spruce pt-12 pb-gutter text-white lg:pt-20">
+<section class="relative flex h-svh flex-col gap-8 bg-spruce pt-8 pb-half-gutter text-white lg:pt-[calc(5rem*2/3)]">
   <Container>
-    <p class="max-w-[24ch] font-sans text-manifesto font-normal">
+    <p class="max-w-[24ch] font-sans text-manifesto font-medium">
       {words.map((word, i) => (
         <Fragment>
           <span class="read-word" style={`--i: ${(i / words.length).toFixed(3)}`}>
@@ -35,6 +35,6 @@ const words = Astro.props.text.split(" ");
     growth={1.5}
     thickness={0.17}
     gap={0.66}
-    class="absolute inset-x-0 bottom-gutter h-3/4 w-full px-gutter max-lg:hidden"
+    class="absolute inset-x-0 bottom-half-gutter h-3/4 w-full px-gutter max-lg:hidden"
   />
 </section>

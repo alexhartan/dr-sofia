@@ -9,7 +9,7 @@ interface Props {
 const { priority = false, bleed = false, class: className } = Astro.props;
 ---
 
-<figure class:list={[bleed && "relative", className]}>
+<figure class:list={["relative", className]}>
   <div class:list={["overflow-hidden", bleed && "lg:absolute lg:inset-0"]}>
     <Picture
       src={portrait}
@@ -29,8 +29,8 @@ const { priority = false, bleed = false, class: className } = Astro.props;
   </div>
   <figcaption
     class:list={[
-      "pt-3 font-sans text-note text-muted",
-      bleed && "px-gutter lg:absolute lg:bottom-6 lg:left-full lg:px-6 lg:whitespace-nowrap",
+      "absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent pt-16 pb-4 font-sans text-note text-white/80",
+      bleed ? "pl-gutter" : "pl-4",
     ]}
   >
     Photo: Monika Kolstad

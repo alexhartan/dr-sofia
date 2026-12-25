@@ -4,12 +4,12 @@ import Container from "../ui/Container.astro";
 ---
 
 <footer class="bg-spruce text-white">
-  <Container class="grid gap-12 py-16 md:grid-cols-2 md:py-24">
-    <p class="max-w-[16ch] font-sans text-statement font-bold text-mist">
-      I build spaces where no topic is off-limits.
+  <Container class="flex flex-col gap-12 py-16 md:py-24 lg:flex-row lg:items-baseline-last lg:justify-between">
+    <p class="font-sans text-title font-bold text-balance text-mist md:whitespace-nowrap">
+      A space where no topic is off limits
     </p>
-    <div class="flex flex-col justify-end gap-8 font-sans text-note md:items-end md:text-right">
-      <ul class="flex flex-col md:items-end">
+    <div class="flex flex-col gap-8 font-sans text-note lg:items-end lg:text-right">
+      <ul class="flex flex-col lg:items-end">
         <li>
           <a
             href={`mailto:${site.email}`}
