@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/ui/Container.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
 import Action from "../components/ui/Action.astro";
 import Hero from "../components/sections/Hero.astro";
 import VideoIndex from "../components/sections/VideoIndex.astro";
@@ -12,15 +13,13 @@ import Dialogue from "../components/sections/Dialogue.astro";
 
 <BaseLayout
   title="Dr. Sofia: philosopher, composer, writer"
-  description="Video essays, writing and philosophical consultations by Rebecka Sofia Ahvenniemi, on unspoken rules, hidden friction and angst."
+  description="I am Rebecka Sofia Ahvenniemi. I make video essays, write and offer consultations on unspoken rules, hidden friction and angst."
   dark
 >
   <Hero />
-  <section class="overflow-hidden py-section" aria-labelledby="essays">
+  <section class="overflow-x-clip py-section" aria-labelledby="essays">
     <Container>
-      <h2 id="essays" class="pb-3 font-sans text-eyebrow font-normal text-lagoon uppercase">
-        Latest video essays
-      </h2>
+      <Eyebrow id="essays">Latest video essays</Eyebrow>
       <VideoIndex limit={6} />
       <div class="pt-8">
         <Action href="/video-essays/">See all video essays</Action>
@@ -30,7 +29,7 @@ import Dialogue from "../components/sections/Dialogue.astro";
   <Unmask>
     <Pursuit
       slot="cover"
-      text="Mainstream culture often treats angst as something to remove. Here it is a productive force. It reveals hidden friction in social life, and pushes toward deeper questions."
+      text="Mainstream culture often treats angst as something to remove. I see it as a productive force. It reveals hidden friction in social life, and pushes us toward deeper questions."
     />
     <Bio />
   </Unmask>

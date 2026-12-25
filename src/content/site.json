@@ -5,6 +5,10 @@
   "youtube": "https://www.youtube.com/@DrSofiaMedia",
   "nav": [
     {
+      "label": "Home",
+      "href": "/"
+    },
+    {
       "label": "Video essays",
       "href": "/video-essays/"
     },

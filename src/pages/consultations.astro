@@ -4,6 +4,7 @@ import site from "../content/site.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/ui/Container.astro";
 import Action from "../components/ui/Action.astro";
+import LabeledList from "../components/ui/LabeledList.astro";
 import PageIntro from "../components/ui/PageIntro.astro";
 
 const topics = ["Complex dynamics", "Institutional friction", "Taboo topics", "What comes next"];
@@ -12,27 +13,26 @@ const mail = `mailto:${site.email}?subject=Consultation`;
 
 <BaseLayout
   title="Consultations | Dr. Sofia"
-  description="One-to-one philosophical consultations with Dr. Sofia on complex dynamics, institutional friction and taboo topics."
+  description="I offer one-to-one philosophical consultations on complex dynamics, institutional friction and taboo topics."
 >
   <PageIntro title="A calm space to think it through">
     <p>
-      A one-to-one conversation, grounded in critical theory, existential philosophy, and research into
+      I offer one-to-one conversations, grounded in critical theory, existential philosophy, and research into
       systemic power and dark personality traits.
     </p>
     <Action href={mail}>Book a consultation</Action>
   </PageIntro>
   <DialogueArt />
   <section class="py-section" aria-labelledby="topics">
-    <Container class="grid gap-12 lg:grid-cols-12">
-      <h2 id="topics" class="font-sans text-lead font-bold text-spruce lg:col-span-4">
-        Reasons to talk
-      </h2>
-      <ul class="border-b border-rule lg:col-span-8">
+    <LabeledList id="topics" title="Reasons to talk">
+      <ul>
         {topics.map((topic) => (
-          <li class="border-t border-rule py-5 font-sans text-statement font-bold">{topic}</li>
+          <li class="border-t border-rule py-5 lg:first:border-t-0 font-sans text-statement font-bold">
+            {topic}
+          </li>
         ))}
       </ul>
-    </Container>
+    </LabeledList>
   </section>
   <section class="bg-mist py-section text-spruce" aria-labelledby="scope">
     <Container class="grid gap-12 lg:grid-cols-12">
@@ -41,11 +41,11 @@ const mail = `mailto:${site.email}?subject=Consultation`;
       </h2>
       <div class="flex max-w-[46ch] flex-col items-start gap-6 lg:col-span-5 lg:col-start-8">
         <p>
-          You get structural clarity, and a space where no topic is off-limits. No surface-level advice, no
-          pop psychology.
+          I offer structural clarity, and a space where no topic is off-limits. I do not give surface-level
+          advice or pop psychology.
         </p>
-        <p>These conversations are not therapy or clinical treatment.</p>
-        <Action href={mail}>Write to Dr. Sofia</Action>
+        <p>My consultations are not therapy or clinical treatment.</p>
+        <Action href={mail}>Write to me</Action>
       </div>
     </Container>
   </section>

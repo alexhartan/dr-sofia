@@ -3,6 +3,7 @@ import site from "../content/site.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/ui/Container.astro";
 import Action from "../components/ui/Action.astro";
+import LabeledList from "../components/ui/LabeledList.astro";
 import Portrait from "../components/sections/Portrait.astro";
 
 const education = [
@@ -25,7 +26,7 @@ const lists = [
 
 <BaseLayout
   title="About Rebecka Sofia Ahvenniemi | Dr. Sofia"
-  description="Rebecka Sofia Ahvenniemi is a philosopher, composer and writer working across critical theory, psychology and contemporary culture."
+  description="I am a philosopher, composer and writer. I work across critical theory, psychology and contemporary culture."
 >
   <Container class="grid gap-12 pt-12 pb-section md:pt-20 lg:grid-cols-12">
     <div class="flex flex-col gap-10 lg:col-span-7 lg:row-start-1">
@@ -34,28 +35,32 @@ const lists = [
       </h1>
       <div class="flex max-w-[58ch] flex-col gap-6">
         <p class="text-lead">
-          {site.fullName} works at the intersection of critical theory, psychology and contemporary culture.
+          I am {site.fullName}. I work at the intersection of critical theory, psychology and contemporary
+          culture.
         </p>
         <p>
-          Having spent more than fifteen years navigating high-prestige artistic and academic institutions,
-          she has studied firsthand how hierarchies operate, and how unspoken rules sometimes protect
+          I have spent more than fifteen years navigating high-prestige artistic and academic institutions.
+          There, I studied firsthand how hierarchies operate, and how unspoken rules sometimes protect
           dysfunctional patterns.
         </p>
         <p>
-          She holds a Ph.D. in philosophy, a second doctoral degree in musical composition (currently under
+          I hold a Ph.D. in philosophy, a second doctoral degree in musical composition (currently under
           evaluation), and a Bachelor’s degree in psychology focusing on dark personality traits as
           institutionalized norms.
         </p>
         <p>
-          Today, she takes a public-facing approach, developing her thinking in dialogue with a wider audience
-          through video essays, writing, philosophical consultations and public speaking.
+          Today, I work in public. I develop my thinking in dialogue with a wider audience, through video
+          essays, writing, philosophical consultations and public speaking.
         </p>
         <p>
-          Her work examines social blind spots and institutional or familial dysfunction. While mainstream
-          culture often pathologizes angst, she approaches it as a productive force that reveals hidden
-          friction in social life and pushes toward deeper existential questions.
+          My work examines social blind spots and institutional or familial dysfunction. While mainstream
+          culture often pathologizes angst, I approach it as a productive force that reveals hidden friction
+          in social life and pushes toward deeper existential questions.
         </p>
-        <p>She values non-pretension and aims to build spaces where no topic is off-limits.</p>
+        <p>
+          I value non-pretension, and I aim to build spaces where no topic is off-limits. You are welcome to
+          join.
+        </p>
       </div>
     </div>
     <div class="lg:col-span-5">
@@ -64,13 +69,10 @@ const lists = [
   </Container>
   {lists.map(({ id, title, items }) => (
     <section class="pb-section" aria-labelledby={id}>
-      <Container class="grid gap-8 lg:grid-cols-12">
-        <h2 id={id} class="font-sans text-lead font-bold text-spruce lg:col-span-4">
-          {title}
-        </h2>
-        <dl class="border-b border-rule lg:col-span-8">
+      <LabeledList id={id} title={title}>
+        <dl>
           {items.map((item) => (
-            <div class="grid gap-1 border-t border-rule py-5 md:grid-cols-[10rem_1fr]">
+            <div class="grid gap-1 border-t border-rule py-5 lg:first:border-t-0 md:grid-cols-[10rem_1fr]">
               <dt class="pt-1 font-sans text-note text-muted">{item.year}</dt>
               <dd>
                 <strong class="block font-sans font-bold">{item.title}</strong>
@@ -79,15 +81,15 @@ const lists = [
             </div>
           ))}
         </dl>
-      </Container>
+      </LabeledList>
     </section>
   ))}
   <section class="bg-mist py-section text-spruce" aria-labelledby="contact">
     <Container class="flex flex-col items-start gap-8">
       <h2 id="contact" class="max-w-[18ch] font-sans text-statement font-bold">
-        Invite her to speak, or start a conversation
+        Invite me to speak, or start a conversation
       </h2>
-      <Action href={`mailto:${site.email}`}>Write to Dr. Sofia</Action>
+      <Action href={`mailto:${site.email}`}>Write to me</Action>
     </Container>
   </section>
 </BaseLayout>

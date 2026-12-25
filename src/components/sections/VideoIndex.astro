@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import IndexRow from "../ui/IndexRow.astro";
+import VideoRow from "../ui/VideoRow.astro";
 interface Props {
   limit?: number;
 }
@@ -10,6 +10,6 @@ const videos = (await getCollection("videos")).sort((a, b) => a.data.order - b.d
 
 <ul class="border-b border-rule">
   {videos.map(({ id, data }) => (
-    <IndexRow href={`https://www.youtube.com/watch?v=${id}`} title={data.title} meta="Watch on YouTube" />
+    <VideoRow id={id} title={data.title} />
   ))}
 </ul>

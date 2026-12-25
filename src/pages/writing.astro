@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/ui/Container.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
 import PageIntro from "../components/ui/PageIntro.astro";
 import WritingIndex from "../components/sections/WritingIndex.astro";
 
@@ -13,18 +14,19 @@ const groups = [
 
 <BaseLayout
   title="Writing | Dr. Sofia"
-  description="Essays, peer-reviewed research and press articles by Rebecka Sofia Ahvenniemi on philosophy, music and critical theory."
+  description="My essays, peer-reviewed research and press articles on philosophy, music and critical theory."
 >
   <PageIntro title="Writing">
-    <p>Essays, research and criticism, on music, language, estrangement and the institutions around them.</p>
+    <p>
+      I write essays, research and criticism, on music, language, estrangement and the institutions around
+      them.
+    </p>
   </PageIntro>
   <div class="flex flex-col gap-section overflow-hidden pb-section">
     {groups.map(({ id, title }) => (
       <section aria-labelledby={id}>
         <Container>
-          <h2 id={id} class="pb-8 font-sans text-lead font-bold text-spruce">
-            {title}
-          </h2>
+          <Eyebrow id={id}>{title}</Eyebrow>
           <WritingIndex group={id} />
         </Container>
       </section>
