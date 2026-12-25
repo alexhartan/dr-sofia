@@ -1,0 +1,40 @@
+---
+import { dominoes } from "../../lib/dominoes";
+interface Props {
+  id: string;
+  count: number;
+  tallest: number;
+  growth: number;
+  thickness: number;
+  gap: number;
+  class?: string;
+}
+const { class: className, ...options } = Astro.props;
+const { css, row, width } = dominoes(options);
+---
+
+<style is:inline set:html={css}></style>
+<svg
+  viewBox={`0 0 ${width} ${options.tallest}`}
+  preserveAspectRatio="xMaxYMax meet"
+  aria-hidden="true"
+  class:list={["overflow-visible fill-mist stroke-spruce", className]}
+>
+  {row.map((domino) => (
+    <g transform={`translate(${domino.pivot} ${options.tallest})`}>
+      <g class="domino" transform={`rotate(${domino.still})`} style={`--fall: ${domino.name}`}>
+        <rect
+          x={-domino.width}
+          y={-domino.height}
+          width={domino.width}
+          height={domino.height}
+          stroke="none"
+        />
+        <path
+          d={`M${-domino.width * 0.8} ${-domino.height / 2}H${-domino.width * 0.2}`}
+          stroke-width={domino.width * 0.035}
+        />
+      </g>
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,47 @@
+---
+import Container from "../ui/Container.astro";
+import Dominoes from "../ui/Dominoes.astro";
+interface Props {
+  text: string;
+}
+const words = Astro.props.text.split(" ");
+---
+
+<section class="pursuit overflow-x-clip">
+  <div class="pursuit-track">
+    <div class="pursuit-stage">
+      <div class="pursuit-sheet relative flex h-svh flex-col gap-8 bg-spruce pt-12 text-white lg:pt-20">
+        <Container>
+          <p class="max-w-[24ch] font-sans text-title font-bold">
+            {words.map((word, i) => (
+              <Fragment>
+                <span class="pursuit-word" style={`--i: ${(i / words.length).toFixed(3)}`}>
+                  {word}
+                </span>{" "}
+              </Fragment>
+            ))}
+          </p>
+        </Container>
+        <Dominoes
+          id="tall"
+          count={6}
+          tallest={400}
+          growth={1.85}
+          thickness={0.14}
+          gap={0.32}
+          class="min-h-0 w-full flex-1 px-gutter lg:hidden"
+        />
+        <Dominoes
+          id="wide"
+          count={8}
+          tallest={700}
+          growth={1.5}
+          thickness={0.17}
+          gap={0.66}
+          class="absolute inset-x-0 bottom-0 h-4/5 w-full px-gutter max-lg:hidden"
+        />
+      </div>
+    </div>
+  </div>
+  <slot />
+</section>

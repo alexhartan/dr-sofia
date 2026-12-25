@@ -1,36 +1,15 @@
 ---
-import wide from "../../assets/art/hero.svg?url";
-import tall from "../../assets/art/hero-portrait.svg?url";
 import site from "../../content/site.json";
 import Action from "../ui/Action.astro";
 import Container from "../ui/Container.astro";
+import Membrane from "../ui/Membrane.astro";
 ---
 
-<section class="relative isolate overflow-hidden bg-spruce text-white [--action-bg:var(--color-white)] [--action-fg:var(--color-spruce)] lg:flex lg:min-h-[calc(100svh-5.25rem)] lg:items-center">
-  <div class="relative -z-10 lg:absolute lg:inset-0">
-    <picture>
-      <source
-        media="(min-width: 64rem) and (prefers-reduced-motion: reduce)"
-        srcset={`${wide}#still`}
-        width="1600"
-        height="1000"
-      />
-      <source media="(min-width: 64rem)" srcset={wide} width="1600" height="1000" />
-      <source media="(prefers-reduced-motion: reduce)" srcset={`${tall}#still`} />
-      <img
-        src={tall}
-        alt="A labyrinth sunk below a field of straight lines. A red thread follows the path, then cuts through the walls to the center."
-        width="600"
-        height="540"
-        fetchpriority="high"
-        class="h-auto w-full lg:size-full lg:object-cover lg:object-right-top"
-      />
-    </picture>
-    <div class="absolute inset-0 bg-linear-to-t from-spruce to-transparent to-12% lg:bg-linear-to-r lg:from-38% lg:to-62% xl:from-32% xl:to-56%"></div>
-  </div>
-  <Container class="flex flex-col items-start gap-6 pt-4 pb-12 md:pb-16 lg:py-8 xl:gap-7">
+<section class="relative isolate overflow-hidden bg-spruce text-white lg:flex lg:min-h-[calc(100svh-5.25rem)] lg:items-center">
+  <Membrane class="-z-10 h-80 w-full md:h-112 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2" />
+  <Container class="flex flex-col items-start gap-6 pt-8 pb-12 md:pb-16 lg:py-8 xl:gap-7">
     <h1 class="max-w-[10ch] font-sans text-display font-extrabold motion-safe:animate-rise">
-      Break the surface of normal
+      Piercing the norms
     </h1>
     <p class="max-w-[32ch] text-lead motion-safe:animate-rise" style="--delay: 120ms">
       Philosopher and composer {site.fullName} explores the cultural unconscious: the norms we follow without

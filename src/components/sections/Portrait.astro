@@ -3,23 +3,36 @@ import { Picture } from "astro:assets";
 import portrait from "../../assets/portrait.jpg";
 interface Props {
   priority?: boolean;
+  bleed?: boolean;
+  class?: string;
 }
-const { priority = false } = Astro.props;
+const { priority = false, bleed = false, class: className } = Astro.props;
 ---
 
-<figure>
-  <div class="overflow-hidden">
+<figure class:list={[bleed && "relative", className]}>
+  <div class:list={["overflow-hidden", bleed && "lg:absolute lg:inset-0"]}>
     <Picture
       src={portrait}
       alt="Rebecka Sofia Ahvenniemi seated at a table in a dark blazer and white shirt, looking into the camera"
       formats={["avif", "webp"]}
       widths={[400, 640, 1000]}
-      sizes="(min-width: 64rem) 42vw, 92vw"
+      sizes={bleed ? "(min-width: 64rem) 42vw, 100vw" : "(min-width: 64rem) 42vw, 92vw"}
       quality={78}
       loading={priority ? "eager" : "lazy"}
       fetchpriority={priority ? "high" : "auto"}
-      class:list={["h-auto w-full", !priority && "settle"]}
+      class:list={[
+        "w-full",
+        bleed ? "aspect-square object-cover object-top lg:aspect-auto lg:h-full" : "h-auto",
+        !priority && !bleed && "settle",
+      ]}
     />
   </div>
-  <figcaption class="pt-3 font-sans text-note text-muted">Photo: Monika Kolstad</figcaption>
+  <figcaption
+    class:list={[
+      "pt-3 font-sans text-note text-muted",
+      bleed && "px-gutter lg:absolute lg:bottom-6 lg:left-full lg:px-6 lg:whitespace-nowrap",
+    ]}
+  >
+    Photo: Monika Kolstad
+  </figcaption>
 </figure>

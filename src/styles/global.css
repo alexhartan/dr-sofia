@@ -8,7 +8,7 @@
   --color-rule: #cddcd9;
   --color-spruce: #04383a;
   --color-mist: #c3e0db;
-  --color-oxblood: #7a1226;
+  --color-oxblood: #a3182f;
 
   --font-sans: var(--font-schibsted);
   --font-serif: var(--font-newsreader);
@@ -36,6 +36,19 @@
   --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
   --animate-rise: rise 700ms var(--ease-settle) var(--delay, 0ms) backwards;
 
+  --animate-part: part 500ms var(--ease-settle) 1150ms backwards;
+  --animate-pass: pass 500ms var(--ease-settle) 1150ms backwards;
+
+  @keyframes part {
+    from {
+      transform: translateY(-13px);
+    }
+  }
+  @keyframes pass {
+    from {
+      transform: translateX(-65px);
+    }
+  }
   @keyframes rise {
     from {
       opacity: 0;
@@ -72,6 +85,12 @@
   }
 }
 
+@keyframes topple {
+  to {
+    transform: rotate(90deg);
+  }
+}
+
 @keyframes settle {
   from {
     transform: scale(1.12);
@@ -85,16 +104,63 @@
   ::view-transition-group(*) {
     animation-duration: 300ms;
   }
+  .membrane {
+    animation: var(--stretch) 1200ms linear backwards;
+  }
+  .idea {
+    animation: idea 1200ms linear backwards;
+  }
   @supports (animation-timeline: view()) {
-    .read-along {
-      view-timeline: --read block;
+    .pursuit {
+      --fall-end: 74%;
+      position: relative;
     }
-    .read-along span {
+    .pursuit::after {
+      content: "";
+      display: block;
+      height: 500svh;
+    }
+    .pursuit-track {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      height: 600svh;
+      pointer-events: none;
+      view-timeline: --pursuit block;
+    }
+    .pursuit-stage {
+      position: sticky;
+      top: 0;
+      overflow: clip;
+    }
+    .pursuit-reveal {
+      position: sticky;
+      top: 0;
+    }
+    .pursuit:has(.pursuit-reveal :focus-visible) .pursuit-sheet {
+      visibility: hidden;
+    }
+    .pursuit-sheet {
+      transform-origin: 100% 100%;
+      animation: topple cubic-bezier(0.5, 0, 0.8, 0.6) both;
+    }
+    div.pursuit-sheet {
+      animation-timeline: --pursuit;
+      animation-range: contain 73% contain 95%;
+    }
+    .domino {
+      animation: var(--fall) linear both;
+    }
+    g.domino {
+      animation-timeline: --pursuit;
+      animation-range: contain 0% contain var(--fall-end);
+    }
+    .pursuit-word {
       animation: read linear both;
     }
-    .read-along > span {
-      animation-timeline: --read;
-      animation-range: cover calc(22% + var(--i) * 34%) cover calc(30% + var(--i) * 34%);
+    span.pursuit-word {
+      animation-timeline: --pursuit;
+      animation-range: contain calc(var(--i) * 62%) contain calc(var(--i) * 62% + 6%);
     }
     .settle {
       animation: settle linear both;

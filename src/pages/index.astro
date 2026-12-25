@@ -4,8 +4,8 @@ import Container from "../components/ui/Container.astro";
 import Action from "../components/ui/Action.astro";
 import Hero from "../components/sections/Hero.astro";
 import VideoIndex from "../components/sections/VideoIndex.astro";
-import Statement from "../components/sections/Statement.astro";
-import Portrait from "../components/sections/Portrait.astro";
+import Pursuit from "../components/sections/Pursuit.astro";
+import Bio from "../components/sections/Bio.astro";
 import Dialogue from "../components/sections/Dialogue.astro";
 ---
 
@@ -26,26 +26,8 @@ import Dialogue from "../components/sections/Dialogue.astro";
       </div>
     </Container>
   </section>
-  <Statement text="Mainstream culture often treats angst as something to remove. Here it is a productive force. It reveals hidden friction in social life, and pushes toward deeper questions." />
-  <section class="py-section" aria-labelledby="bio">
-    <Container class="grid items-end gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <Portrait />
-      </div>
-      <div class="flex flex-col items-start gap-6 lg:col-span-6 lg:col-start-7">
-        <h2 id="bio" class="font-sans text-statement font-bold text-spruce">
-          Fifteen years inside the institutions she studies
-        </h2>
-        <p class="max-w-[52ch]">
-          In high-prestige artistic and academic institutions, she saw firsthand how hierarchies operate, and
-          how unspoken rules sometimes protect dysfunctional patterns.
-        </p>
-        <p class="max-w-[52ch]">
-          Today she develops that thinking in public, in dialogue with a wider audience.
-        </p>
-        <Action href="/about/">Read her story</Action>
-      </div>
-    </Container>
-  </section>
+  <Pursuit text="Mainstream culture often treats angst as something to remove. Here it is a productive force. It reveals hidden friction in social life, and pushes toward deeper questions.">
+    <Bio />
+  </Pursuit>
   <Dialogue />
 </BaseLayout>
