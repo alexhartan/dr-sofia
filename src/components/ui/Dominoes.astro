@@ -18,7 +18,7 @@ const { css, row, width } = dominoes(options);
   viewBox={`0 0 ${width} ${options.tallest}`}
   preserveAspectRatio="xMaxYMax meet"
   aria-hidden="true"
-  class:list={["overflow-visible fill-mist stroke-spruce", className]}
+  class:list={["overflow-visible fill-sage stroke-spruce", className]}
 >
   {row.map((domino) => (
     <g transform={`translate(${domino.pivot} ${options.tallest})`}>
