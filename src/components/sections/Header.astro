@@ -9,13 +9,18 @@ const { dark = false } = Astro.props;
 const current = Astro.url.pathname;
 ---
 
-<header class:list={["relative z-10 font-sans", dark ? "bg-spruce text-white" : "text-ink"]}>
+<header
+  class:list={[
+    "z-10 font-display uppercase",
+    dark ? "absolute inset-x-0 top-0 text-white" : "relative text-ink",
+  ]}
+>
   <Container class="flex flex-wrap items-center justify-between gap-x-8 py-3 md:py-5">
-    <a href={path("/")} class="flex min-h-11 items-center text-xl font-extrabold tracking-tight">
+    <a href={path("/")} class="flex min-h-11 items-center text-nav">
       {site.name}
     </a>
     <nav aria-label="Main" class="-mx-1 max-sm:w-full sm:-mx-2">
-      <ul class="flex justify-between text-note font-medium sm:gap-4">
+      <ul class="flex justify-between text-nav sm:gap-4">
         {site.nav.map(({ label, href }) => (
           <li>
             <a

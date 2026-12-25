@@ -5,21 +5,43 @@ import Container from "../ui/Container.astro";
 import Membrane from "../ui/Membrane.astro";
 ---
 
-<section class="relative isolate overflow-hidden bg-spruce text-white lg:flex lg:min-h-[calc(100svh-5.25rem)] lg:items-center">
-  <Membrane class="-z-10 h-80 w-full md:h-112 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2" />
-  <Container class="flex flex-col items-start gap-6 pt-8 pb-12 md:pb-16 lg:py-8 xl:gap-7">
-    <h1 class="max-w-[10ch] font-sans text-display font-extrabold motion-safe:animate-rise">
-      Piercing the norms
-    </h1>
-    <p class="max-w-[32ch] text-lead motion-safe:animate-rise" style="--delay: 120ms">
-      Philosopher and composer {site.fullName} explores the cultural unconscious: the norms we follow without
-      noticing, and the angst that gives them away.
-    </p>
-    <div class="flex flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-rise" style="--delay: 240ms">
-      <Action href="/video-essays/">Watch the video essays</Action>
-      <Action href="/consultations/" variant="line">
-        Book a consultation
-      </Action>
-    </div>
-  </Container>
+<section class="hero relative isolate h-svh min-h-176 lg:min-h-150 overflow-hidden text-white">
+  <div class="zoom-scene absolute inset-0 bg-spruce">
+    <div class="hero-glow absolute inset-0"></div>
+    <Membrane />
+    <div class="absolute inset-x-0 top-0 h-3/4 bg-linear-to-b from-spruce from-88% to-transparent lg:h-1/4 lg:from-35%"></div>
+    <Container class="relative flex h-full flex-col pt-26 lg:justify-center lg:pt-20">
+      <div class="flex flex-col items-end gap-5 text-right lg:w-1/2 lg:gap-7 lg:self-start">
+        <h1 class="font-display text-hero whitespace-nowrap uppercase motion-safe:animate-rise lg:text-hero-wide">
+          Piercing <br />
+          the norms
+        </h1>
+        <p
+          class="max-w-[34ch] text-note motion-safe:animate-rise sm:text-body xl:text-lead"
+          style="--delay: 120ms"
+        >
+          Philosopher and composer {site.fullName} explores the cultural unconscious: the norms we follow
+          without noticing, and the angst that gives them away.
+        </p>
+        <div
+          class="flex flex-wrap items-center justify-end gap-x-6 gap-y-2 motion-safe:animate-rise"
+          style="--delay: 240ms"
+        >
+          <Action href="/consultations/" variant="line">
+            Book a consultation
+          </Action>
+          <Action href="/video-essays/">Watch the video essays</Action>
+        </div>
+      </div>
+    </Container>
+  </div>
+  <div class="at-marble pointer-events-none size-[calc(var(--unit)*52)] motion-safe:animate-press">
+    <svg
+      viewBox="-1 -1 2 2"
+      aria-hidden="true"
+      class="marble absolute -top-[450%] -left-[450%] size-[1000%] max-w-none scale-10 fill-white"
+    >
+      <circle r="1" />
+    </svg>
+  </div>
 </section>

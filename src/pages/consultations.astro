@@ -29,14 +29,14 @@ const mail = `mailto:${site.email}?subject=Consultation`;
       </h2>
       <ul class="border-b border-rule lg:col-span-8">
         {topics.map((topic) => (
-          <li class="border-t border-rule py-5 font-sans text-statement font-bold">{topic}</li>
+          <li class="border-t border-rule py-5 font-display text-statement uppercase">{topic}</li>
         ))}
       </ul>
     </Container>
   </section>
   <section class="bg-mist py-section text-spruce" aria-labelledby="scope">
     <Container class="grid gap-12 lg:grid-cols-12">
-      <h2 id="scope" class="font-sans text-statement font-bold lg:col-span-6">
+      <h2 id="scope" class="font-display text-statement uppercase lg:col-span-6">
         Clarity, without the clichés
       </h2>
       <div class="flex max-w-[46ch] flex-col items-start gap-6 lg:col-span-5 lg:col-start-8">

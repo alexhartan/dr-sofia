@@ -1,62 +1,29 @@
 ---
-import { keyframes, round, steps } from "../../lib/keyframes";
-interface Props {
-  class?: string;
-}
-const { class: className } = Astro.props;
-const LEVEL = 430;
-const START = 40;
-const TIP = 640;
-const lines = Array.from({ length: 9 }, (_, i) => {
-  const rest = 130 + i * 70;
-  return { rest, pull: Math.max(0, TIP - (8 - i) * 17 - rest) };
-}).filter(({ pull }) => pull > 0);
-const ahead = [760, 830];
-const ease = (t: number) => 1 - (1 - t) ** 3;
-const times = steps(24);
-const css = [
-  ...lines.map(({ rest }, i) => {
-    const contact = (rest - START) / (TIP - START);
-    return keyframes(
-      `stretch-${i}`,
-      times.map((t) => [t, `scaleX(${round(Math.max(0.001, (ease(t) - contact) / (1 - contact)))})`]),
-    );
-  }),
-  keyframes(
-    "idea",
-    times.map((t) => [t, `translateX(${round((ease(t) - 1) * (TIP - START))}px)`]),
-  ),
-].join("");
+import { strain } from "../../lib/membrane";
+import Silhouette from "./Silhouette.astro";
+const BALL = 26;
+const lines = Array.from({ length: 7 }, (_, i) => {
+  const radius = BALL + 3 + i * 9;
+  const rest = 560 - i * 62;
+  return { rest, radius, pull: rest + radius };
+});
 ---
 
-<style is:inline set:html={css}></style>
 <svg
-  viewBox="0 0 900 1000"
-  preserveAspectRatio="xMidYMid slice"
-  role="img"
-  aria-label="Taut vertical lines, stretched to one side by a small point until it passes through them"
-  class:list={["fill-none stroke-mist stroke-[1.5]", className]}
+  viewBox="-1500 -1500 3000 3000"
+  aria-hidden="true"
+  class="at-marble size-[calc(var(--unit)*3000)] max-w-none fill-none stroke-mist stroke-[1.5]"
 >
-  {[1, -1].map((side) => (
-    <g transform={`translate(0 ${LEVEL}) scale(1 ${side})`}>
-      <g class="motion-safe:animate-part">
-        {lines.map(({ rest, pull }, i) => (
-          <g transform={`translate(${rest} 0)`}>
-            <path
-              class="membrane"
-              style={`--stretch: stretch-${i}`}
-              vector-effect="non-scaling-stroke"
-              d={`M0 1200V400C0 170 ${round(pull * 0.42)} 62 ${round(pull)} 13`}
-            />
-          </g>
-        ))}
-      </g>
+  {lines.map(({ rest, radius, pull }) => (
+    <g transform={`translate(${rest} 0) scale(-1 1)`}>
+      <path
+        class="motion-safe:animate-strain"
+        vector-effect="non-scaling-stroke"
+        d={strain(pull, radius, 620, 1500)}
+      />
     </g>
   ))}
-  {ahead.map((x) => (
-    <path vector-effect="non-scaling-stroke" d={`M${x} -800V1800`} />
-  ))}
-  <g class="motion-safe:animate-pass">
-    <circle class="idea fill-white" cx={TIP + 60} cy={LEVEL} r="11" stroke="none" />
+  <g stroke="none">
+    <Silhouette transform="translate(4 -178) scale(.86)" />
   </g>
 </svg>
