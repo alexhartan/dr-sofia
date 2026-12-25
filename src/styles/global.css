@@ -84,7 +84,11 @@
 }
 
 @layer components {
-  .hero-glow {
+  .hero-glow::before,
+  .hero-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     background: radial-gradient(
       circle at 118% 15rem,
       var(--color-oxblood),
@@ -92,14 +96,21 @@
       transparent 20rem
     );
   }
+  .hero-glow::after {
+    background: radial-gradient(circle at 112% 17rem, var(--color-oxblood), transparent 15rem);
+    opacity: 0;
+  }
   @media (width >= 64rem) {
-    .hero-glow {
+    .hero-glow::before {
       background: radial-gradient(
         circle at 92% 122%,
         var(--color-oxblood),
         color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 50svh,
         transparent 92svh
       );
+    }
+    .hero-glow::after {
+      background: radial-gradient(circle at 84% 116%, var(--color-oxblood), transparent 62svh);
     }
   }
 }
@@ -159,7 +170,72 @@
   }
 }
 
+@keyframes smolder {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  11% {
+    opacity: 0.68;
+  }
+  19% {
+    opacity: 0.86;
+  }
+  27% {
+    opacity: 0.6;
+  }
+  43% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0.78;
+  }
+  60% {
+    opacity: 0.92;
+  }
+  78% {
+    opacity: 0.56;
+  }
+  88% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes flare {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  14% {
+    opacity: 0.55;
+  }
+  23% {
+    opacity: 0.25;
+  }
+  38% {
+    opacity: 0.7;
+  }
+  55% {
+    opacity: 0.05;
+  }
+  67% {
+    opacity: 0.4;
+  }
+  74% {
+    opacity: 0.2;
+  }
+  87% {
+    opacity: 0.6;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .hero-glow::before {
+    animation: smolder 5300ms ease-in-out infinite;
+  }
+  .hero-glow::after {
+    animation: flare 3700ms ease-in-out infinite;
+  }
   @view-transition {
     navigation: auto;
   }
