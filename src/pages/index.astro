@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Unmask from "../components/ui/Unmask.astro";
-import VideoEssays from "../components/sections/VideoEssays.astro";
+import Container from "../components/ui/Container.astro";
+import Action from "../components/ui/Action.astro";
 import Hero from "../components/sections/Hero.astro";
+import VideoIndex from "../components/sections/VideoIndex.astro";
+import Unmask from "../components/ui/Unmask.astro";
 import Pursuit from "../components/sections/Pursuit.astro";
 import Bio from "../components/sections/Bio.astro";
 import Dialogue from "../components/sections/Dialogue.astro";
@@ -13,11 +15,19 @@ import Dialogue from "../components/sections/Dialogue.astro";
   description="Video essays, writing and philosophical consultations by Rebecka Sofia Ahvenniemi, on unspoken rules, hidden friction and angst."
   dark
 >
-  <Unmask mode="zoom">
-    <Hero slot="cover" />
-    <VideoEssays />
-  </Unmask>
-  <Unmask mode="lift">
+  <Hero />
+  <section class="overflow-hidden py-section" aria-labelledby="essays">
+    <Container>
+      <h2 id="essays" class="pb-10 font-sans text-statement font-bold text-spruce md:pb-14">
+        Latest video essays
+      </h2>
+      <VideoIndex limit={6} />
+      <div class="pt-8">
+        <Action href="/video-essays/">See all video essays</Action>
+      </div>
+    </Container>
+  </section>
+  <Unmask>
     <Pursuit
       slot="cover"
       text="Mainstream culture often treats angst as something to remove. Here it is a productive force. It reveals hidden friction in social life, and pushes toward deeper questions."

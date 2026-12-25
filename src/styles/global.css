@@ -10,7 +10,6 @@
   --color-mist: #c3e0db;
   --color-oxblood: #a3182f;
 
-  --font-display: var(--font-bebas);
   --font-sans: var(--font-schibsted);
   --font-serif: var(--font-newsreader);
 
@@ -20,21 +19,15 @@
   --text-body--line-height: 1.55;
   --text-lead: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
   --text-lead--line-height: 1.35;
-  --text-eyebrow: 0.8125rem;
-  --text-eyebrow--line-height: 1.4;
-  --text-eyebrow--letter-spacing: 0.08em;
-  --text-nav: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
-  --text-nav--line-height: 1;
-  --text-title: clamp(2.125rem, 1.5rem + 2.5vw, 4rem);
-  --text-title--line-height: 0.98;
-  --text-statement: clamp(3rem, 1.9rem + 4.2vw, 6.25rem);
-  --text-statement--line-height: 0.94;
-  --text-display: clamp(4rem, 1.9rem + 8.6vw, 11rem);
-  --text-display--line-height: 0.9;
-  --text-hero: 25vw;
-  --text-hero--line-height: 0.86;
-  --text-hero-wide: min(13vw, 30svh, 13.25rem);
-  --text-hero-wide--line-height: 0.86;
+  --text-title: clamp(1.625rem, 1.2rem + 1.9vw, 3rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.025em;
+  --text-statement: clamp(2rem, 1.3rem + 3vw, 4.25rem);
+  --text-statement--line-height: 1.08;
+  --text-statement--letter-spacing: -0.03em;
+  --text-display: clamp(2.875rem, 1.3rem + 6.6vw, 8.5rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.04em;
 
   --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
   --spacing-section: clamp(5rem, 11vw, 11rem);
@@ -43,17 +36,17 @@
   --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
   --animate-rise: rise 700ms var(--ease-settle) var(--delay, 0ms) backwards;
 
-  --animate-strain: strain 1400ms var(--ease-settle) backwards;
-  --animate-press: press 1400ms var(--ease-settle) backwards;
+  --animate-part: part 500ms var(--ease-settle) 1150ms backwards;
+  --animate-pass: pass 500ms var(--ease-settle) 1150ms backwards;
 
-  @keyframes strain {
+  @keyframes part {
     from {
-      transform: scaleX(0.001);
+      transform: translateY(-13px);
     }
   }
-  @keyframes press {
+  @keyframes pass {
     from {
-      transform: translateX(calc(var(--unit) * 590));
+      transform: translateX(-65px);
     }
   }
   @keyframes rise {
@@ -65,34 +58,23 @@
 }
 
 @layer components {
-  .hero {
-    --unit: calc(max(100svh, 44rem) * 0.00056);
-    --marble-x: 24%;
-    --marble-y: 82%;
-  }
-  @media (width >= 64rem) {
-    .hero {
-      --unit: calc(max(100svh, 37.5rem) * 0.001);
-      --marble-x: 60%;
-      --marble-y: 47%;
-    }
-  }
   .hero-glow {
     background: radial-gradient(
-      circle at calc(var(--marble-x) + var(--unit) * 420) 105%,
+      circle at 118% 15rem,
       var(--color-oxblood),
-      color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) calc(var(--unit) * 420),
-      transparent calc(var(--unit) * 800)
+      color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 9rem,
+      transparent 20rem
     );
   }
-  .at-marble {
-    position: absolute;
-    left: var(--marble-x);
-    top: var(--marble-y);
-    translate: -50% -50%;
-  }
-  .zoom-scene {
-    transform-origin: var(--marble-x) var(--marble-y);
+  @media (width >= 64rem) {
+    .hero-glow {
+      background: radial-gradient(
+        circle at 92% 122%,
+        var(--color-oxblood),
+        color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 50svh,
+        transparent 92svh
+      );
+    }
   }
 }
 
@@ -124,25 +106,6 @@
   }
 }
 
-@keyframes zoom {
-  to {
-    transform: scale(7);
-  }
-}
-
-@keyframes engulf {
-  to {
-    scale: 7;
-  }
-}
-
-@keyframes clear {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 @keyframes meet {
   from {
     transform: scaleX(0.001);
@@ -162,9 +125,40 @@
   ::view-transition-group(*) {
     animation-duration: 300ms;
   }
+  .membrane {
+    animation: var(--stretch) 1200ms linear backwards;
+  }
+  .idea {
+    animation: idea 1200ms linear backwards;
+  }
   @supports (animation-timeline: view()) {
     svg:has(.meet) {
       view-timeline: --dialogue block;
+    }
+    .unmask {
+      --run: 380svh;
+      position: relative;
+    }
+    .unmask::after {
+      content: "";
+      display: block;
+      height: calc(var(--run) + 100svh);
+    }
+    .unmask-track {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      height: calc(var(--run) + 100svh);
+      pointer-events: none;
+      view-timeline: --unmask block;
+    }
+    .unmask-cover,
+    .unmask-reveal {
+      position: sticky;
+      top: 0;
+    }
+    .unmask:has(.unmask-reveal :focus-visible) .unmask-cover {
+      visibility: hidden;
     }
     .domino {
       animation: var(--fall) linear both;
@@ -193,66 +187,6 @@
     img.settle {
       animation-timeline: view();
       animation-range: entry 0% cover 55%;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (height >= 37.5rem) {
-  @supports (animation-timeline: view()) {
-    .unmask {
-      --run: 160svh;
-      --leave: 0svh;
-      position: relative;
-    }
-    .unmask-lift {
-      --run: 380svh;
-      --leave: 100svh;
-    }
-    .unmask::after {
-      content: "";
-      display: block;
-      height: calc(var(--run) + var(--leave));
-    }
-    .unmask-track {
-      position: absolute;
-      inset: 0 0 auto;
-      z-index: 1;
-      height: calc(var(--run) + 100svh);
-      pointer-events: none;
-      view-timeline: --unmask block;
-    }
-    .unmask-cover,
-    .unmask-reveal {
-      position: sticky;
-      top: 0;
-    }
-    .unmask-cover {
-      overflow: clip;
-      pointer-events: auto;
-    }
-    .unmask:has(.unmask-reveal :focus-visible) .unmask-cover {
-      visibility: hidden;
-    }
-    .unmask-zoom .unmask-cover {
-      animation: clear linear both;
-    }
-    .unmask-zoom div.unmask-cover {
-      animation-timeline: --unmask;
-      animation-range: contain 78% contain 100%;
-    }
-    .zoom-scene {
-      animation: zoom cubic-bezier(0.6, 0, 0.9, 0.5) both;
-    }
-    div.zoom-scene {
-      animation-timeline: --unmask;
-      animation-range: contain 0% contain 78%;
-    }
-    .marble {
-      animation: engulf cubic-bezier(0.75, 0, 0.95, 0.4) both;
-    }
-    svg.marble {
-      animation-timeline: --unmask;
-      animation-range: contain 0% contain 78%;
     }
   }
 }

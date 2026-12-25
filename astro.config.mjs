@@ -12,13 +12,6 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Bebas Neue',
-      cssVariable: '--font-bebas',
-      fallbacks: ['Impact', 'sans-serif'],
-      options: { variants: [{ weight: '400', style: 'normal', src: ['./src/assets/fonts/bebas-neue-latin-400-normal.woff2'] }] },
-    },
-    {
-      provider: fontProviders.local(),
       name: 'Schibsted Grotesk',
       cssVariable: '--font-schibsted',
       fallbacks: ['Arial', 'sans-serif'],

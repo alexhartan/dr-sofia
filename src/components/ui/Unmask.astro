@@ -1,11 +1,4 @@
----
-interface Props {
-  mode: "zoom" | "lift";
-}
-const { mode } = Astro.props;
----
-
-<div class:list={["unmask overflow-x-clip", `unmask-${mode}`]}>
+<div class="unmask overflow-x-clip">
   <div class="unmask-track">
     <div class="unmask-cover">
       <slot name="cover" />
