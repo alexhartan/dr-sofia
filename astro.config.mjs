@@ -12,10 +12,10 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Schibsted Grotesk',
-      cssVariable: '--font-schibsted',
+      name: 'Outfit',
+      cssVariable: '--font-outfit',
       fallbacks: ['Arial', 'sans-serif'],
-      options: { variants: [{ weight: '400 900', style: 'normal', src: ['./src/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2'] }] },
+      options: { variants: [{ weight: '100 900', style: 'normal', src: ['./src/assets/fonts/outfit-latin-wght-normal.woff2'] }] },
     },
     {
       provider: fontProviders.local(),

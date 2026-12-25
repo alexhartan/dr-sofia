@@ -11,7 +11,7 @@
   --color-mist: #c3e0db;
   --color-oxblood: #a3182f;
 
-  --font-sans: var(--font-schibsted);
+  --font-sans: var(--font-outfit);
   --font-serif: var(--font-newsreader);
 
   --text-eyebrow: 0.8125rem;
@@ -27,19 +27,19 @@
   --text-nav--line-height: 1.5;
   --text-row: clamp(1.21875rem, 0.9rem + 1.425vw, 2.25rem);
   --text-row--line-height: 1.12;
-  --text-row--letter-spacing: -0.025em;
+  --text-row--letter-spacing: -0.01em;
   --text-manifesto: clamp(1.95rem, 1.44rem + 2.28vw, 3.6rem);
   --text-manifesto--line-height: 1.1;
-  --text-manifesto--letter-spacing: -0.025em;
+  --text-manifesto--letter-spacing: -0.01em;
   --text-title: clamp(1.625rem, 1.2rem + 1.9vw, 3rem);
   --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.025em;
+  --text-title--letter-spacing: -0.01em;
   --text-statement: clamp(2rem, 1.3rem + 3vw, 4.25rem);
   --text-statement--line-height: 1.08;
-  --text-statement--letter-spacing: -0.03em;
+  --text-statement--letter-spacing: -0.015em;
   --text-display: clamp(2.875rem, 1.3rem + 6.6vw, 8.5rem);
   --text-display--line-height: 0.94;
-  --text-display--letter-spacing: -0.04em;
+  --text-display--letter-spacing: -0.025em;
 
   --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
   --spacing-section: clamp(5rem, 11vw, 11rem);
