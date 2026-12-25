@@ -52,7 +52,7 @@ const schema = {
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-outfit" preload />
-    <Font cssVariable="--font-newsreader" preload />
+    <Font cssVariable="--font-newsreader" preload={[{ style: "normal" }]} />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="bg-white font-serif text-body text-ink antialiased">

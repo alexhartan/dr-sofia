@@ -12,11 +12,13 @@ import Membrane from "../ui/Membrane.astro";
     <h1 class="max-w-[10ch] font-sans text-display font-extrabold motion-safe:animate-rise">
       Piercing the norms
     </h1>
-    <p class="max-w-[46ch] text-body motion-safe:animate-rise" style="--delay: 120ms">
-      I am {site.fullName}, philosopher and composer. I&nbsp;study the norms we follow without noticing, and
-      the angst that gives them away. I&nbsp;bring the rigor of academic research, and I&nbsp;put it in words
-      that anyone can use. If you care about the same questions, you are welcome to join me.
-    </p>
+    <div class="flex max-w-[46ch] flex-col gap-4 text-body motion-safe:animate-rise" style="--delay: 120ms">
+      <p>
+        I study the cultural norms we follow without noticing, and the angst that gives them away, with the
+        rigor of academic research and in words anyone can use. Join me if you care about the same questions.
+      </p>
+      <p class="italic">{site.fullName}, philosopher and composer</p>
+    </div>
     <div class="flex flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-rise" style="--delay: 240ms">
       <Action href="/video-essays/">Watch the video essays</Action>
       <Action href="/consultations/" variant="line">

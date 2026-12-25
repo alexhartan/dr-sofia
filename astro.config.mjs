@@ -22,7 +22,12 @@ export default defineConfig({
       name: 'Newsreader',
       cssVariable: '--font-newsreader',
       fallbacks: ['Georgia', 'serif'],
-      options: { variants: [{ weight: '200 800', style: 'normal', src: ['./src/assets/fonts/newsreader-latin-wght-normal.woff2'] }] },
+      options: {
+        variants: [
+          { weight: '200 800', style: 'normal', src: ['./src/assets/fonts/newsreader-latin-wght-normal.woff2'] },
+          { weight: '400', style: 'italic', src: ['./src/assets/fonts/newsreader-latin-400-italic.woff2'] },
+        ],
+      },
     },
   ],
 });
