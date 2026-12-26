@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant tall (@media (height >= 34rem));
+
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
@@ -20,6 +22,7 @@
   --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.4;
   --text-eyebrow--letter-spacing: 0.08em;
+  --text-signature: 0.9em;
   --text-note: 0.9375rem;
   --text-note--line-height: 1.5;
   --text-body: clamp(1rem, 0.9072rem + 0.243vw, 1.125rem);
@@ -59,19 +62,6 @@
   --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
   --animate-rise: rise 700ms var(--ease-settle) var(--delay, 0ms) backwards;
 
-  --animate-part: part 500ms var(--ease-settle) 1150ms backwards;
-  --animate-pass: pass 500ms var(--ease-settle) 1150ms backwards;
-
-  @keyframes part {
-    from {
-      transform: translateY(-13px);
-    }
-  }
-  @keyframes pass {
-    from {
-      transform: translateX(-65px);
-    }
-  }
   @keyframes rise {
     from {
       opacity: 0;
@@ -228,10 +218,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-glow::before {
-    animation: smolder 5300ms ease-in-out infinite;
+    animation: smolder 6700ms ease-in-out infinite;
   }
   .hero-glow::after {
-    animation: flare 3700ms ease-in-out infinite;
+    animation: flare 4600ms ease-in-out infinite;
   }
   @view-transition {
     navigation: auto;
@@ -239,11 +229,10 @@
   ::view-transition-group(*) {
     animation-duration: 300ms;
   }
-  .membrane {
-    animation: var(--stretch) 1200ms linear backwards;
-  }
-  .idea {
-    animation: idea 1200ms linear backwards;
+  .tense {
+    animation:
+      var(--reach) 1200ms linear backwards,
+      tremble 2400ms linear 1200ms infinite;
   }
   @supports (animation-timeline: view()) {
     svg:has(.meet) {
@@ -251,12 +240,27 @@
     }
     .unmask {
       --run: 380svh;
+      --hold: 50svh;
+      --mask: 0svh;
       position: relative;
     }
     .unmask::after {
       content: "";
       display: block;
-      height: calc(var(--run) + 100svh);
+      height: calc(var(--run) + 100svh + var(--hold) + var(--mask));
+    }
+    @media (height >= 34rem) {
+      .unmask {
+        --mask: 100svh;
+      }
+      .unmask + * {
+        position: relative;
+        z-index: 1;
+        margin-top: calc(-1 * 100svh);
+      }
+      .unmask:has(.unmask-reveal :focus-visible) + * {
+        opacity: 0;
+      }
     }
     .unmask-track {
       position: absolute;

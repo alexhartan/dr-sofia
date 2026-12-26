@@ -3,9 +3,9 @@ import Action from "../ui/Action.astro";
 import Portrait from "./Portrait.astro";
 ---
 
-<section class="grid bg-white lg:min-h-svh lg:grid-cols-12">
+<section class="grid bg-white tall:max-lg:h-svh tall:max-lg:grid-rows-[minmax(0,1fr)_auto] lg:min-h-svh lg:grid-cols-12">
   <Portrait bleed class="lg:col-span-5" />
-  <div class="flex flex-col items-start justify-center gap-6 px-gutter py-12 lg:col-span-6 lg:col-start-7 lg:pl-0">
+  <div class="flex flex-col items-start justify-center gap-6 px-gutter py-8 md:py-12 lg:col-span-6 lg:col-start-7 lg:pl-0">
     <h2 class="font-sans text-statement font-bold text-spruce">
       Fifteen years inside the institutions I study
     </h2>

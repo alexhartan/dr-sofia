@@ -10,7 +10,7 @@ const { priority = false, bleed = false, class: className } = Astro.props;
 ---
 
 <figure class:list={["relative", className]}>
-  <div class:list={["overflow-hidden", bleed && "lg:absolute lg:inset-0"]}>
+  <div class:list={["overflow-hidden", bleed && "tall:absolute tall:inset-0 lg:absolute lg:inset-0"]}>
     <Picture
       src={portrait}
       alt="Rebecka Sofia Ahvenniemi seated at a table in a dark blazer and white shirt, looking into the camera"
@@ -22,14 +22,16 @@ const { priority = false, bleed = false, class: className } = Astro.props;
       fetchpriority={priority ? "high" : "auto"}
       class:list={[
         "w-full",
-        bleed ? "aspect-square object-cover object-top lg:aspect-auto lg:h-full" : "h-auto",
+        bleed
+          ? "aspect-square object-cover object-[center_10%] tall:aspect-auto tall:h-full lg:aspect-auto lg:h-full"
+          : "h-auto",
         !priority && !bleed && "settle",
       ]}
     />
   </div>
   <figcaption
     class:list={[
-      "absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent pt-16 pb-4 font-sans text-note text-white/80",
+      "absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent pt-8 md:pt-16 pb-4 font-sans text-note text-white/80",
       bleed ? "pl-gutter" : "pl-4",
     ]}
   >
