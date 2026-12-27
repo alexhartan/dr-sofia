@@ -71,6 +71,25 @@
 }
 
 @layer components {
+  .mark {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    white-space: nowrap;
+    background: none;
+    color: inherit;
+  }
+  .mark::before {
+    content: "";
+    position: absolute;
+    inset: 0.08em -0.18em -0.07em -0.14em;
+    z-index: -1;
+    background: var(--color-oxblood);
+    transform-origin: left;
+  }
+  .mark-space {
+    word-spacing: 0.16em;
+  }
   .hero-glow::before,
   .hero-glow::after {
     content: "";
@@ -298,6 +317,9 @@
     .read {
       --read-eased: var(--read);
       transition: --read-eased 1000ms var(--ease-settle);
+    }
+    .mark::before {
+      transform: scaleX(clamp(0, (var(--read-eased) / 0.84 - var(--from)) / (var(--to) - var(--from)), 1));
     }
     .read-word {
       opacity: clamp(0.1, 0.1 + 30 * (var(--read-eased) - var(--i) * 0.84), 1);

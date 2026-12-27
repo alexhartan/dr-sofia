@@ -1,0 +1,17 @@
+---
+interface Props {
+  words: string[];
+  from: number;
+  total: number;
+}
+const { words, from, total } = Astro.props;
+---
+
+{words.map((word, i) => (
+  <Fragment>
+    {i > 0 && " "}
+    <span class="read-word" style={`--i: ${((from + i) / total).toFixed(3)}`}>
+      {word}
+    </span>
+  </Fragment>
+))}
