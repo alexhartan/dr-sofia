@@ -9,7 +9,7 @@ const words = Astro.props.text.split(" ");
 
 <section class="relative flex h-svh flex-col gap-8 bg-spruce pt-8 pb-gutter text-white lg:pt-[calc(5rem*2/3)]">
   <Container class="relative z-10">
-    <p class="read max-w-[24ch] font-sans text-manifesto font-medium">
+    <p class="read max-w-[26ch] font-sans text-manifesto font-medium">
       {words.map((word, i) => (
         <Fragment>
           <span class="read-word" style={`--i: ${(i / words.length).toFixed(3)}`}>

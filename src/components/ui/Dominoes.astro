@@ -21,7 +21,7 @@ const { css, row, width } = dominoes(options);
   class:list={["overflow-visible fill-sage stroke-spruce", className]}
 >
   {row.map((domino) => (
-    <g transform={`translate(${domino.pivot} ${options.tallest})`}>
+    <g class="first:fill-oxblood" transform={`translate(${domino.pivot} ${options.tallest})`}>
       <g class="domino" transform={`rotate(${domino.still})`} style={`--fall: ${domino.name}`}>
         <rect
           x={-domino.width}
