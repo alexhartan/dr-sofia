@@ -12,27 +12,27 @@ const thumbnails = import.meta.glob<{ default: ImageMetadata }>("../../assets/th
 const thumbnail = thumbnails[`../../assets/thumbnails/${id}.jpg`]?.default;
 ---
 
-<li class="border-t border-rule">
+<li class="border-rule list-view:border-t">
   <a
     href={`https://www.youtube.com/watch?v=${id}`}
-    class="group block relative isolate transition-colors duration-200 before:absolute before:inset-y-0 before:-inset-x-[50vw] before:-z-10 before:origin-bottom before:scale-y-0 before:bg-oxblood before:transition-transform before:duration-300 before:ease-settle hover:text-white focus-visible:text-white hover:before:scale-y-100 focus-visible:before:scale-y-100 py-5 hover:z-10 focus-visible:z-10 md:py-6 md:pr-98"
+    class="group relative isolate flex flex-col-reverse justify-end gap-3 transition-colors duration-200 before:absolute before:inset-y-0 before:-inset-x-[50vw] before:-z-10 before:origin-bottom before:scale-y-0 before:bg-oxblood before:transition-transform before:duration-300 before:ease-settle hover:z-10 focus-visible:z-10 grid-view:before:hidden list-view:py-5 list-view:hover:text-white list-view:focus-visible:text-white list-view:hover:before:scale-y-100 list-view:focus-visible:before:scale-y-100 list-view:md:py-6 list-view:md:pr-98"
   >
-    <h3 class="max-w-[30ch] font-sans text-row font-bold">{title}</h3>
+    <h3 class="max-w-[30ch] font-sans font-bold grid-view:text-card list-view:text-row">{title}</h3>
     {thumbnail && (
-      <div class="group/thumbnail pointer-events-none absolute right-0 bottom-0 w-90 origin-bottom scale-90 opacity-0 transition duration-300 ease-settle group-hover:pointer-events-auto group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:scale-100 motion-reduce:transition-none max-md:hidden">
+      <div class="group/thumbnail grid-view:relative list-view:pointer-events-none list-view:absolute list-view:right-0 list-view:bottom-0 list-view:in-[li:nth-child(-n+2)]:top-0 list-view:in-[li:nth-child(-n+2)]:bottom-auto list-view:in-[li:nth-child(-n+2)]:origin-top list-view:w-90 list-view:origin-bottom list-view:scale-90 list-view:opacity-0 list-view:transition list-view:duration-300 list-view:ease-settle list-view:group-hover:pointer-events-auto list-view:group-hover:scale-100 list-view:group-hover:opacity-100 list-view:group-focus-visible:scale-100 list-view:group-focus-visible:opacity-100 list-view:motion-reduce:scale-100 list-view:motion-reduce:transition-none list-view:max-md:hidden">
         <Picture
           src={thumbnail}
           alt=""
           formats={["avif", "webp"]}
-          widths={[360, 720]}
-          sizes="22.5rem"
+          widths={[360, 720, 960]}
+          sizes="(min-width: 64rem) min(31vw, 30rem), 46vw"
           quality={75}
           class="aspect-video w-full object-cover"
         />
         <svg
           viewBox="0 0 48 48"
           aria-hidden="true"
-          class="absolute inset-0 m-auto size-14 opacity-0 transition-opacity duration-200 group-hover/thumbnail:opacity-100"
+          class="absolute inset-0 m-auto size-14 opacity-0 transition-opacity duration-200 group-hover/thumbnail:opacity-100 grid-view:group-hover:opacity-100 grid-view:group-focus-visible:opacity-100"
         >
           <circle cx="24" cy="24" r="24" class="fill-white" />
           <path d="M19 15v18l15-9z" class="fill-oxblood" />

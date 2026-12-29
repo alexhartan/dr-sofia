@@ -17,10 +17,11 @@ import VideoIndex from "../components/sections/VideoIndex.astro";
   </PageIntro>
   <section class="pb-section" aria-labelledby="list">
     <Container>
-      <h2 id="list" class="sr-only">
-        All video essays
-      </h2>
-      <VideoIndex />
+      <VideoIndex>
+        <h2 id="list" class="sr-only">
+          All video essays
+        </h2>
+      </VideoIndex>
     </Container>
   </section>
 </BaseLayout>

@@ -114,13 +114,11 @@ const css = [
       ))}
     </g>
     <g class="tense" style="--reach: push">
-      <g class="marble">
-        <g transform={`translate(${STOP} 0)`} clip-path="url(#round)">
-          <circle r={BALL} fill="url(#marble)"></circle>
-          <path class="fill-oxblood/70" fill-rule="evenodd" d={crescent}></path>
-          <circle class="fill-white/85" cx={BALL * -0.42} cy={BALL * -0.45} r={BALL * 0.27}></circle>
-          <circle class="stroke-scarlet-light/70 stroke-2" r={BALL - 1}></circle>
-        </g>
+      <g transform={`translate(${STOP} 0)`} clip-path="url(#round)">
+        <circle r={BALL} fill="url(#marble)"></circle>
+        <path class="fill-oxblood/70" fill-rule="evenodd" d={crescent}></path>
+        <circle class="fill-white/85" cx={BALL * -0.42} cy={BALL * -0.45} r={BALL * 0.27}></circle>
+        <circle class="stroke-scarlet-light/70 stroke-2" r={BALL - 1}></circle>
       </g>
     </g>
   </g>

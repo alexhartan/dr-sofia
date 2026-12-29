@@ -17,22 +17,25 @@ import Dialogue from "../components/sections/Dialogue.astro";
   dark
 >
   <Hero />
-  <section class="py-section" aria-labelledby="essays">
-    <Container>
-      <Eyebrow id="essays">Latest video essays</Eyebrow>
-      <VideoIndex limit={6} />
-      <div class="pt-8">
-        <Action href="/video-essays/">See all my video essays</Action>
-      </div>
-    </Container>
-  </section>
-  <Unmask>
-    <Pursuit
-      slot="cover"
-      text="Mainstream culture often views negative emotions as something to remove. I see it as the catalyst that reveals the friction of social life, and pushes us toward deeper questions."
-      mark="catalyst"
-    />
-    <Bio />
-  </Unmask>
-  <Dialogue />
+  <div class="relative z-20">
+    <section class="min-h-svh bg-white py-section" aria-labelledby="essays">
+      <Container>
+        <VideoIndex limit={6}>
+          <Eyebrow id="essays">Latest video essays</Eyebrow>
+        </VideoIndex>
+        <div class="pt-8">
+          <Action href="/video-essays/">See all my video essays</Action>
+        </div>
+      </Container>
+    </section>
+    <Unmask>
+      <Pursuit
+        slot="cover"
+        text="Mainstream culture often views negative emotions as something to remove. I see it as the catalyst that reveals the friction of social life, and pushes us toward deeper questions."
+        mark="catalyst"
+      />
+      <Bio />
+    </Unmask>
+    <Dialogue />
+  </div>
 </BaseLayout>

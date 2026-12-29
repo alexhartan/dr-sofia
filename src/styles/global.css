@@ -2,6 +2,8 @@
 
 @custom-variant tall (@media (height >= 34rem));
 @custom-variant wide (@media (width >= 64rem) and (orientation: landscape));
+@custom-variant list-view (.videos:not(:has([value="grid"]:checked)) &);
+@custom-variant grid-view (.videos:has([value="grid"]:checked) &);
 
 @theme {
   --color-*: initial;
@@ -38,6 +40,8 @@
   --text-hero-wide--letter-spacing: -0.025em;
   --text-nav: min(3.75vw, clamp(0.8125rem, 0.55rem + 1.2vw, 0.9375rem));
   --text-nav--line-height: 1.5;
+  --text-card: clamp(0.9375rem, 0.85rem + 0.4vw, 1.1875rem);
+  --text-card--line-height: 1.3;
   --text-row: clamp(1.21875rem, 0.9rem + 1.425vw, 2.25rem);
   --text-row--line-height: 1.12;
   --text-row--letter-spacing: -0.01em;
@@ -167,25 +171,24 @@
   }
 }
 
-@keyframes meet {
-  from {
-    transform: scaleX(0.001);
+@keyframes hold {
+  to {
+    transform: translateY(100dvh);
   }
 }
 
-@keyframes vibrate {
-  0%,
-  100% {
-    transform: none;
+@keyframes mask {
+  from {
+    clip-path: inset(0);
   }
-  25% {
-    transform: translate(-2px, 1.2px);
+  to {
+    clip-path: inset(0 0 100%);
   }
-  50% {
-    transform: translate(-0.4px, -1.4px);
-  }
-  75% {
-    transform: translate(-2.2px, -0.5px);
+}
+
+@keyframes meet {
+  from {
+    transform: scaleX(0.001);
   }
 }
 
@@ -205,23 +208,67 @@
   .tense {
     animation: var(--reach) 1400ms linear backwards;
   }
-  .marble {
-    animation: vibrate 90ms linear 1100ms infinite;
+  @media (width >= 64rem) and (orientation: landscape) and (height >= 44rem) {
+    .stage {
+      position: sticky;
+      top: 0;
+    }
+    .stage-header {
+      position: fixed;
+    }
+    .stage:has(:focus-visible) {
+      position: relative;
+    }
+    body:has(.stage :focus-visible) .stage-header,
+    .stage-header:has(:focus-visible) {
+      position: absolute;
+    }
   }
   @supports (animation-timeline: view()) {
+    @media not ((width >= 64rem) and (orientation: landscape) and (height >= 44rem)) {
+      body:has(.stage) {
+        timeline-scope: --stage;
+      }
+      .stage {
+        view-timeline: --stage block;
+      }
+      .stage > *,
+      .stage-header {
+        animation: hold linear both;
+      }
+      .stage > section,
+      header.stage-header {
+        animation-timeline: --stage;
+        animation-range: entry-crossing 100% exit-crossing 99.99%;
+      }
+      .stage:has(:focus-visible) > section,
+      body:has(.stage :focus-visible) header.stage-header,
+      header.stage-header:has(:focus-visible) {
+        animation-name: none;
+      }
+    }
     svg:has(.meet) {
       view-timeline: --dialogue block;
     }
     .unmask {
-      --run: 380svh;
+      --run: 580svh;
       --hold: 50svh;
       --mask: 0svh;
       position: relative;
+      isolation: isolate;
+      margin-top: -100svh;
+    }
+    :has(+ .unmask) {
+      position: relative;
+      z-index: 1;
+    }
+    :has(+ .unmask .unmask-reveal :focus-visible) {
+      opacity: 0;
     }
     .unmask::after {
       content: "";
       display: block;
-      height: calc(var(--run) + 100svh + var(--hold) + var(--mask));
+      height: calc(var(--run) + var(--hold) + var(--mask));
     }
     @media (height >= 34rem) {
       .unmask {
@@ -260,14 +307,18 @@
     }
     g.domino {
       animation-timeline: --unmask;
-      animation-range: contain 0% contain 97%;
+      animation-range: contain 17.24% contain 80.8%;
     }
     .unmask-cover {
-      animation: read linear both;
+      animation:
+        read linear both,
+        mask linear both;
     }
     div.unmask-cover {
       animation-timeline: --unmask;
-      animation-range: contain 0% contain 100%;
+      animation-range:
+        contain 17.24% contain 82.76%,
+        contain 82.76% contain 100%;
     }
     .read {
       --read-eased: var(--read);
