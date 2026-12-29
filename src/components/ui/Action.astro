@@ -2,12 +2,12 @@
 import { path } from "../../lib/path";
 interface Props {
   href: string;
-  variant?: "solid" | "line";
+  variant?: "solid" | "quiet";
 }
 const { href, variant = "solid" } = Astro.props;
 const styles = {
   solid: "bg-oxblood px-6 text-white hover:opacity-85",
-  line: "underline decoration-1 underline-offset-8 hover:decoration-3",
+  quiet: "bg-black/20 px-6 hover:bg-black/40",
 };
 ---
 

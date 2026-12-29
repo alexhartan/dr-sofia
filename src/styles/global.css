@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant tall (@media (height >= 34rem));
+@custom-variant wide (@media (width >= 64rem) and (orientation: landscape));
 
 @theme {
   --color-*: initial;
@@ -111,7 +112,7 @@
       );
     }
   }
-  @media (width >= 64rem) {
+  @media (width >= 64rem) and (orientation: landscape) {
     .hero-glow {
       background: radial-gradient(
         72svh 92svh at 60% 118%,

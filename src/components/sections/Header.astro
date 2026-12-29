@@ -9,22 +9,27 @@ const { dark = false } = Astro.props;
 const current = Astro.url.pathname;
 ---
 
-<header class:list={["relative z-10 font-sans", dark ? "bg-spruce text-white" : "text-ink"]}>
-  <Container class="flex flex-wrap items-center justify-between gap-x-8 py-3 md:py-5">
+<header
+  class:list={[
+    "relative z-10 font-sans",
+    dark ? "bg-spruce text-white wide:absolute wide:inset-x-0 wide:bg-transparent" : "text-ink",
+  ]}
+>
+  <Container class="flex flex-wrap items-center gap-x-4 py-3 md:py-5">
     <a href={path("/")} class="flex min-h-11 items-center text-xl font-extrabold tracking-tight">
       {site.name}
     </a>
-    <nav aria-label="Main" class="-mx-1 max-sm:w-full sm:-mx-2">
-      <ul class="flex justify-between text-nav font-medium sm:gap-4">
+    <nav
+      aria-label="Main"
+      class="max-sm:-mx-1 max-sm:w-full flex items-center sm:gap-2 sm:before:h-5 sm:before:w-px sm:before:bg-current/30"
+    >
+      <ul class="flex justify-between max-sm:w-full text-nav font-medium sm:gap-4">
         {site.nav.map(({ label, href }) => (
           <li>
             <a
               href={path(href)}
               aria-current={current === path(href) ? "page" : undefined}
-              class:list={[
-                "flex min-h-11 items-center px-1 whitespace-nowrap sm:px-2 decoration-3 underline-offset-8 hover:underline aria-[current=page]:underline",
-                dark ? "decoration-white" : "decoration-oxblood",
-              ]}
+              class="flex min-h-11 items-center px-1 whitespace-nowrap opacity-60 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:opacity-100 sm:px-2"
             >
               {label}
             </a>

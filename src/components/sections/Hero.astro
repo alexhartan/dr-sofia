@@ -5,11 +5,11 @@ import Container from "../ui/Container.astro";
 import Membrane from "../ui/Membrane.astro";
 ---
 
-<section class="relative isolate overflow-hidden bg-spruce text-white lg:flex lg:min-h-[calc(100svh-5.25rem)] lg:items-center">
+<section class="relative isolate overflow-hidden bg-spruce text-white wide:flex wide:min-h-svh wide:items-center">
   <div class="hero-glow absolute inset-0 -z-10"></div>
-  <Membrane class="-z-10 h-64 w-full md:h-112 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2" />
-  <Container class="flex flex-col items-start gap-6 pt-8 pb-12 md:pb-16 lg:py-8 xl:gap-7">
-    <h1 class="max-w-[15ch] font-sans text-hero lg:text-hero-wide font-extrabold motion-safe:animate-rise">
+  <Membrane class="-z-10 h-64 w-full md:h-112 wide:absolute wide:inset-y-0 wide:right-0 wide:h-full wide:w-1/2" />
+  <Container class="flex flex-col items-start gap-6 pt-8 pb-12 md:pb-16 wide:py-24 xl:gap-7">
+    <h1 class="max-w-[15ch] font-sans text-hero wide:text-hero-wide font-extrabold motion-safe:animate-rise">
       Piercing through established norms
     </h1>
     <div class="flex max-w-[46ch] flex-col gap-4 motion-safe:animate-rise" style="--delay: 120ms">
@@ -22,9 +22,9 @@ import Membrane from "../ui/Membrane.astro";
         {site.fullName} (Ph.D.), philosopher, composer, and writer.
       </p>
     </div>
-    <div class="flex flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-rise" style="--delay: 240ms">
+    <div class="flex flex-wrap items-center gap-3 motion-safe:animate-rise" style="--delay: 240ms">
       <Action href="/video-essays/">Watch my video essays</Action>
-      <Action href="/consultations/" variant="line">
+      <Action href="/consultations/" variant="quiet">
         Book a consultation
       </Action>
     </div>
