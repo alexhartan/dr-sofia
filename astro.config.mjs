@@ -19,13 +19,13 @@ export default defineConfig({
     },
     {
       provider: fontProviders.local(),
-      name: 'Newsreader',
-      cssVariable: '--font-newsreader',
-      fallbacks: ['Georgia', 'serif'],
+      name: 'Google Sans Flex',
+      cssVariable: '--font-google-sans',
+      fallbacks: ['Arial', 'sans-serif'],
       options: {
         variants: [
-          { weight: '200 800', style: 'normal', src: ['./src/assets/fonts/newsreader-latin-wght-normal.woff2'] },
-          { weight: '400', style: 'italic', src: ['./src/assets/fonts/newsreader-latin-400-italic.woff2'] },
+          { weight: '1 1000', style: 'normal', src: ['./src/assets/fonts/google-sans-flex-latin-wght-normal.woff2'] },
+          { weight: '400', style: 'italic', src: ['./src/assets/fonts/google-sans-flex-latin-400-italic.woff2'] },
         ],
       },
     },

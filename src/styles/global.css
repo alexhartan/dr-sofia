@@ -22,7 +22,7 @@
   --color-scarlet-light: #f4566a;
 
   --font-sans: var(--font-outfit);
-  --font-serif: var(--font-newsreader);
+  --font-text: var(--font-google-sans);
 
   --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.4;
@@ -67,7 +67,7 @@
   --container-page: 100rem;
 
   --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --animate-rise: rise 700ms var(--ease-settle) var(--delay, 0ms) backwards;
+  --animate-rise: rise 1400ms var(--ease-settle) var(--delay, 0ms) backwards;
 
   @keyframes rise {
     from {
@@ -206,7 +206,7 @@
     animation-duration: 300ms;
   }
   .tense {
-    animation: var(--reach) 1400ms linear backwards;
+    animation: var(--reach) 2800ms linear backwards;
   }
   @media (width >= 64rem) and (orientation: landscape) and (height >= 44rem) {
     .stage {
