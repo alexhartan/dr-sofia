@@ -5,39 +5,41 @@ interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
-const LEVEL = 430;
-const START = 40;
+const LEVEL = 470;
+const BALL = 62;
+const START = 90;
 const STOP = 590;
-const BALL = 11;
-const TOUCH = BALL + 2;
-const GIVE = 1.6;
-const lines = Array.from({ length: 11 }, (_, i) => {
-  const rest = 130 + i * 70;
-  const lead = TOUCH + i * 11;
-  const pull = STOP + lead - rest;
-  return { rest, lead, pull, radius: TOUCH + i * 2, wrap: Math.min(78, 50 + pull / 8) };
-});
-const held = lines.filter(({ pull }) => pull > 20);
-const free = lines.filter(({ pull }) => pull <= 20);
-const travel = (t: number) => START + (1 - (1 - t) ** 3) * (STOP - START);
-const tremor = (t: number) => 0.6 * Math.sin(14 * Math.PI * t) + 0.4 * Math.sin(22 * Math.PI * t);
+const FRONT = BALL + 2;
+const threads = [
+  { rest: 150, wrap: 52 },
+  { rest: 290, wrap: 44 },
+  { rest: 420, wrap: 34 },
+  { rest: 492, wrap: 27, faint: true },
+  { rest: 570, wrap: 20 },
+].map((thread, i) => ({ ...thread, lead: FRONT + i * 1.5, pull: STOP + FRONT + i * 1.5 - thread.rest }));
+const lines = threads.slice(0, -1);
+const edge = threads[threads.length - 1];
+const folds = [
+  { rest: 688, pull: 24, shade: "stroke-sage/60" },
+  { rest: 736, pull: 14, shade: "stroke-sage/40" },
+  { rest: 796, pull: 7, shade: "stroke-sage/25" },
+];
+const press = `--reach: stretch-${threads.length - 1}`;
+const travel = (t: number) => START + (1 - (1 - t) ** 4) * (STOP - START);
+const draw = ({ pull, lead, wrap }: (typeof threads)[number]) => strain(pull, lead, 470, 1600, wrap);
+const disc = (x: number, r: number) =>
+  `M${x - r} ${x}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const crescent = disc(0, BALL * 1.1) + disc(BALL * -0.3, BALL * 0.98);
 const css = [
-  ...held.map(({ rest, lead, pull }, i) =>
+  ...threads.map(({ rest, lead, pull }, i) =>
     keyframes(
       `stretch-${i}`,
-      steps(24).map((t) => [t, `scaleX(${Math.max(0.001, (travel(t) + lead - rest) / pull).toFixed(3)})`]),
+      steps(30).map((t) => [t, `scaleX(${Math.max(0.001, (travel(t) + lead - rest) / pull).toFixed(3)})`]),
     ),
   ),
   keyframes(
     "push",
-    steps(24).map((t) => [t, `translateX(${round(travel(t) - STOP)}px)`]),
-  ),
-  keyframes(
-    "tremble",
-    steps(50).map((t) => {
-      const force = round(tremor(t));
-      return [t, `translateX(calc(var(--shift) * ${force})) scaleX(calc(1 + var(--give) * ${force}))`];
-    }),
+    steps(30).map((t) => [t, `translateX(${round(travel(t) - STOP)}px)`]),
   ),
 ].join("");
 ---
@@ -47,29 +49,79 @@ const css = [
   viewBox="0 0 900 1000"
   preserveAspectRatio="xMidYMid slice"
   role="img"
-  aria-label="Taut vertical lines, stretched to their limit by a small ball that pushes against them"
-  class:list={["fill-none stroke-mist stroke-[1.5]", className]}
+  aria-label="A scarlet marble presses into a white fabric of vertical lines and stretches it to its limit"
+  class:list={["fill-none", className]}
 >
+  <defs>
+    <linearGradient id="thread" gradientUnits="userSpaceOnUse" x1="0" y1="-520" x2="0" y2="520">
+      <stop class="[stop-color:var(--color-white)]" stop-opacity="0.55"></stop>
+      <stop class="[stop-color:var(--color-white)]" offset="0.5"></stop>
+      <stop class="[stop-color:var(--color-white)]" offset="1" stop-opacity="0.55"></stop>
+    </linearGradient>
+    <radialGradient id="press">
+      <stop class="[stop-color:var(--color-spruce)]" stop-opacity="0.3"></stop>
+      <stop class="[stop-color:var(--color-spruce)]" offset="0.45" stop-opacity="0.09"></stop>
+      <stop class="[stop-color:var(--color-spruce)]" offset="1" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="marble" cx="0.34" cy="0.3" r="0.8">
+      <stop class="[stop-color:var(--color-scarlet-light)]"></stop>
+      <stop class="[stop-color:var(--color-scarlet)]" offset="0.45"></stop>
+      <stop class="[stop-color:var(--color-oxblood)]" offset="1"></stop>
+    </radialGradient>
+    <mask id="fabric" maskUnits="userSpaceOnUse" x="-1000" y="-1600" width="4000" height="3200">
+      <path fill="white" d={`M${edge.rest} -1600H3000V1600H${edge.rest}Z`}></path>
+      <g transform={`translate(${edge.rest} 0)`}>
+        <path class="tense" style={press} fill="black" d={`${draw(edge)}H-20V-1600Z`}></path>
+      </g>
+    </mask>
+    <clipPath id="round">
+      <circle r={BALL}></circle>
+    </clipPath>
+  </defs>
   <g transform={`translate(0 ${LEVEL})`}>
-    {held.map(({ rest, pull, radius, wrap }, i) => (
-      <g transform={`translate(${rest} 0)`}>
+    {lines.map((line, i) => (
+      <g transform={`translate(${line.rest} 0)`} opacity={line.faint ? 0.4 : 1}>
         <path
-          class="tense"
-          style={`--reach: stretch-${i}; --shift: 0px; --give: ${(GIVE / pull).toFixed(4)}`}
+          class="tense stroke-2"
+          style={`--reach: stretch-${i}`}
+          stroke="url(#thread)"
           vector-effect="non-scaling-stroke"
-          d={strain(pull, radius, 400, 1200, wrap)}
+          d={draw(line)}
         />
       </g>
     ))}
-    {free.map(({ rest }) => (
-      <path vector-effect="non-scaling-stroke" d={`M${rest} -1200V1200`} />
-    ))}
-    <circle
-      class="tense fill-white"
-      style={`--reach: push; --shift: ${GIVE}px; --give: 0`}
-      cx={STOP}
-      r={BALL}
-      stroke="none"
-    />
+    <g mask="url(#fabric)">
+      <path class="fill-white" d="M0 -1600H3000V1600H0Z"></path>
+      <g transform={`translate(${edge.rest} 0)`}>
+        <ellipse
+          class="tense"
+          style={press}
+          cx={STOP + BALL - edge.rest}
+          rx="150"
+          ry="330"
+          fill="url(#press)"
+        ></ellipse>
+      </g>
+      {folds.map(({ rest, pull, shade }) => (
+        <g transform={`translate(${rest} 0)`}>
+          <path
+            class:list={["tense", shade]}
+            style={press}
+            vector-effect="non-scaling-stroke"
+            d={`M0 -1600V-360C0 -190 ${pull} -130 ${pull} 0S0 190 0 360V1600`}
+          />
+        </g>
+      ))}
+    </g>
+    <g class="tense" style="--reach: push">
+      <g class="marble">
+        <g transform={`translate(${STOP} 0)`} clip-path="url(#round)">
+          <circle r={BALL} fill="url(#marble)"></circle>
+          <path class="fill-oxblood/70" fill-rule="evenodd" d={crescent}></path>
+          <circle class="fill-white/85" cx={BALL * -0.42} cy={BALL * -0.45} r={BALL * 0.27}></circle>
+          <circle class="stroke-scarlet-light/70 stroke-2" r={BALL - 1}></circle>
+        </g>
+      </g>
+    </g>
   </g>
 </svg>

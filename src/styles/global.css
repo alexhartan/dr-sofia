@@ -15,6 +15,8 @@
   --color-mist: #c3e0db;
   --color-sage: #78a19a;
   --color-oxblood: #a3182f;
+  --color-scarlet: #dc1f3a;
+  --color-scarlet-light: #f4566a;
 
   --font-sans: var(--font-outfit);
   --font-serif: var(--font-newsreader);
@@ -90,33 +92,33 @@
   .mark-space {
     word-spacing: 0.16em;
   }
-  .hero-glow::before,
-  .hero-glow::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+  .hero-glow {
     background: radial-gradient(
-      23rem 25rem at 118% 15rem,
+      26rem 17rem at 22% 18rem,
       var(--color-oxblood),
       color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 45%,
       transparent
     );
+    opacity: 0.8;
   }
-  .hero-glow::after {
-    background: radial-gradient(17rem 19rem at 112% 17rem, var(--color-oxblood), transparent);
-    opacity: 0;
-  }
-  @media (width >= 64rem) {
-    .hero-glow::before {
+  @media (width >= 48rem) {
+    .hero-glow {
       background: radial-gradient(
-        106svh 110svh at 92% 122%,
+        40rem 26rem at 24% 32rem,
         var(--color-oxblood),
-        color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 54%,
+        color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 45%,
         transparent
       );
     }
-    .hero-glow::after {
-      background: radial-gradient(71svh 75svh at 84% 116%, var(--color-oxblood), transparent);
+  }
+  @media (width >= 64rem) {
+    .hero-glow {
+      background: radial-gradient(
+        72svh 92svh at 60% 118%,
+        var(--color-oxblood),
+        color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 50%,
+        transparent
+      );
     }
   }
 }
@@ -170,78 +172,29 @@
   }
 }
 
+@keyframes vibrate {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translate(-2px, 1.2px);
+  }
+  50% {
+    transform: translate(-0.4px, -1.4px);
+  }
+  75% {
+    transform: translate(-2.2px, -0.5px);
+  }
+}
+
 @keyframes settle {
   from {
     transform: scale(1.12);
   }
 }
 
-@keyframes smolder {
-  0%,
-  100% {
-    opacity: 0.95;
-  }
-  11% {
-    opacity: 0.68;
-  }
-  19% {
-    opacity: 0.86;
-  }
-  27% {
-    opacity: 0.6;
-  }
-  43% {
-    opacity: 1;
-  }
-  52% {
-    opacity: 0.78;
-  }
-  60% {
-    opacity: 0.92;
-  }
-  78% {
-    opacity: 0.56;
-  }
-  88% {
-    opacity: 0.82;
-  }
-}
-
-@keyframes flare {
-  0%,
-  100% {
-    opacity: 0.1;
-  }
-  14% {
-    opacity: 0.55;
-  }
-  23% {
-    opacity: 0.25;
-  }
-  38% {
-    opacity: 0.7;
-  }
-  55% {
-    opacity: 0.05;
-  }
-  67% {
-    opacity: 0.4;
-  }
-  74% {
-    opacity: 0.2;
-  }
-  87% {
-    opacity: 0.6;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .hero-glow::before {
-    animation: smolder 6700ms ease-in-out infinite;
-  }
-  .hero-glow::after {
-    animation: flare 4600ms ease-in-out infinite;
-  }
   @view-transition {
     navigation: auto;
   }
@@ -249,9 +202,10 @@
     animation-duration: 300ms;
   }
   .tense {
-    animation:
-      var(--reach) 1200ms linear backwards,
-      tremble 2400ms linear 1200ms infinite;
+    animation: var(--reach) 1400ms linear backwards;
+  }
+  .marble {
+    animation: vibrate 90ms linear 1100ms infinite;
   }
   @supports (animation-timeline: view()) {
     svg:has(.meet) {
