@@ -48,7 +48,7 @@
   --text-row: clamp(1.21875rem, 0.9rem + 1.425vw, 2.25rem);
   --text-row--line-height: 1.12;
   --text-row--letter-spacing: -0.01em;
-  --text-manifesto: clamp(1.75rem, 1.3rem + 2.05vw, 3.25rem);
+  --text-manifesto: min(clamp(1.75rem, 1.3rem + 2.05vw, 3.25rem), 5.6svh);
   --text-manifesto--line-height: 1.18;
   --text-manifesto--letter-spacing: -0.01em;
   --text-title: clamp(1.625rem, 1.2rem + 1.9vw, 3rem);
@@ -67,7 +67,8 @@
     calc(50% - var(--container-page) / 2 + var(--spacing-gutter))
   );
   --spacing-nav: 1.5625rem;
-  --spacing-statement: max(2rem, 50svh - 24.8rem);
+  --spacing-header: 7rem;
+  --spacing-statement: max(var(--spacing-header) + 1.5rem, 50svh - 24.8rem);
   --spacing-section: clamp(5rem, 11vw, 11rem);
   --container-page: 100rem;
 
@@ -102,6 +103,32 @@
   .mark-space {
     word-spacing: 0.16em;
   }
+  .masthead {
+    --solid: 1;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-white);
+    opacity: var(--solid);
+    transition: opacity 200ms;
+  }
+  .masthead > * {
+    color: color-mix(in oklab, var(--color-spruce) calc(var(--solid) * 100%), var(--color-white));
+    transition: color 200ms;
+  }
+  @supports (animation-timeline: scroll()) {
+    .masthead {
+      --solid: 0;
+      animation: solid linear both;
+    }
+    header.masthead {
+      animation-timeline: scroll(root);
+      animation-range: 0px 1px;
+    }
+  }
   .hero-glow {
     background: radial-gradient(
       26rem 17rem at 22% 25rem,
@@ -134,10 +161,19 @@
 }
 
 @layer base {
+  @media (width >= 40rem) {
+    :root {
+      --spacing-header: 4.5rem;
+    }
+  }
+  @media (width >= 48rem) {
+    :root {
+      --spacing-header: 5.5rem;
+    }
+  }
   @media (width >= 64rem) {
     :root {
       --spacing-nav: clamp(1.25rem, 7.8125vw - 3.75rem, 2.5rem);
-      --spacing-statement: max(3.33rem, 50svh - 24.8rem);
     }
   }
   html {
@@ -153,6 +189,7 @@
   :focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 4px;
+    scroll-margin-top: calc(var(--spacing-header) + 1rem);
   }
   h1,
   h2,
@@ -194,13 +231,7 @@
   initial-value: 0;
 }
 
-@property --lift {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@property --lift-eased {
+@property --solid {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
@@ -229,7 +260,13 @@
 
 @keyframes lift {
   to {
-    --lift: 1;
+    translate: 0 -50svh;
+  }
+}
+
+@keyframes solid {
+  to {
+    --solid: 1;
   }
 }
 
@@ -273,15 +310,8 @@
       position: sticky;
       top: 0;
     }
-    .stage-header {
-      position: fixed;
-    }
     .stage:has(:focus-visible) {
       position: relative;
-    }
-    body:has(.stage :focus-visible) .stage-header,
-    .stage-header:has(:focus-visible) {
-      position: absolute;
     }
   }
   .shift {
@@ -298,64 +328,43 @@
       .stage > section {
         animation: hold linear both;
       }
-      .stage-header {
-        animation:
-          lift linear both,
-          hold linear both;
-      }
       .stage > section[class],
-      header.stage-header {
+      .stage > section > .lift {
         animation-timeline: --stage;
         animation-range: entry-crossing 100% exit-crossing 99.99%;
       }
-      div.stage {
-        animation-timeline: scroll(root), --stage;
-        animation-range:
-          0px 100svh,
-          entry-crossing 100% exit-crossing 99.99%;
-      }
     }
     @media (width >= 64rem) and (orientation: landscape) and (height >= 44rem) {
-      .stage-header {
-        animation: lift linear both;
-      }
-      div.stage,
-      header.stage-header {
+      .stage > section > .lift {
         animation-timeline: scroll(root);
         animation-range: 0px 100svh;
       }
     }
     .stage {
-      animation:
-        zoom ease-in both,
-        lift linear both;
+      animation: zoom ease-in both;
+    }
+    div.stage {
+      animation-timeline: scroll(root);
+      animation-range: 0px 100svh;
+    }
+    .lift {
+      animation: lift linear both;
     }
     .stage:has(:focus-visible),
     .stage:has(:focus-visible) > section,
-    body:has(.stage :focus-visible) header.stage-header,
-    header.stage-header:has(:focus-visible) {
+    .stage:has(:focus-visible) > section > .lift {
       animation-name: none;
+    }
+    @media (width >= 64rem) and (orientation: landscape) {
+      .stage > section > .membrane {
+        animation-name: none;
+      }
     }
     .approach {
       --zoom-eased: var(--zoom);
       transform-origin: var(--focus);
       scale: calc(1 + var(--zoom-eased));
-      transition: --zoom-eased 700ms var(--ease-settle);
-    }
-    .lift {
-      --lift-eased: var(--lift);
-      translate: 0 calc(var(--lift-eased) * -50svh);
-      transition: --lift-eased 700ms var(--ease-settle);
-    }
-    .membrane.lift {
-      transition:
-        --lean 900ms var(--ease-settle),
-        --lift-eased 700ms var(--ease-settle);
-    }
-    @media (width >= 64rem) and (orientation: landscape) {
-      .membrane.lift {
-        translate: none;
-      }
+      transition: --zoom-eased 1200ms var(--ease-settle);
     }
     svg:has(.meet) {
       view-timeline: --dialogue block;

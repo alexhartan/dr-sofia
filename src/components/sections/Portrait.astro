@@ -23,7 +23,7 @@ const { priority = false, bleed = false, class: className } = Astro.props;
       class:list={[
         "w-full",
         bleed
-          ? "aspect-square object-cover object-[center_10%] tall:aspect-auto tall:h-full lg:aspect-auto lg:h-full"
+          ? "aspect-square object-cover object-[center_14%] tall:aspect-auto tall:h-full lg:aspect-auto lg:h-full"
           : "h-auto",
         !priority && !bleed && "settle",
       ]}
@@ -31,7 +31,7 @@ const { priority = false, bleed = false, class: className } = Astro.props;
   </div>
   <figcaption
     class:list={[
-      "absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent pt-8 md:pt-16 pb-4 text-note text-white/80",
+      "absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent pt-6 md:pt-16 pb-4 text-note text-white/80",
       bleed ? "pl-gutter" : "pl-4",
     ]}
   >
