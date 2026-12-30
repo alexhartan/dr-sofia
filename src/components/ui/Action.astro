@@ -6,7 +6,7 @@ interface Props {
 }
 const { href, variant = "solid" } = Astro.props;
 const styles = {
-  solid: "bg-oxblood px-6 text-white hover:opacity-85",
+  solid: "bg-oxblood px-6 text-white hover:bg-scarlet",
   quiet: "bg-black/20 px-6 hover:bg-black/40",
 };
 ---
@@ -14,7 +14,7 @@ const styles = {
 <a
   href={path(href)}
   class:list={[
-    "inline-flex min-h-12 items-center font-sans text-note font-semibold transition duration-200 ease-settle",
+    "inline-flex min-h-12 items-center text-note font-semibold transition duration-200 ease-settle",
     styles[variant],
   ]}
 >

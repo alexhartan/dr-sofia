@@ -12,20 +12,22 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Outfit',
-      cssVariable: '--font-outfit',
-      fallbacks: ['Arial', 'sans-serif'],
-      options: { variants: [{ weight: '100 900', style: 'normal', src: ['./src/assets/fonts/outfit-latin-wght-normal.woff2'] }] },
+      name: 'Prata',
+      cssVariable: '--font-prata',
+      fallbacks: ['Georgia', 'serif'],
+      options: {
+        variants: [{ weight: '400', style: 'normal', src: ['./src/assets/fonts/prata-latin-400-normal.woff2'] }],
+      },
     },
     {
       provider: fontProviders.local(),
-      name: 'Google Sans Flex',
-      cssVariable: '--font-google-sans',
+      name: 'Instrument Sans',
+      cssVariable: '--font-instrument',
       fallbacks: ['Arial', 'sans-serif'],
       options: {
         variants: [
-          { weight: '1 1000', style: 'normal', src: ['./src/assets/fonts/google-sans-flex-latin-wght-normal.woff2'] },
-          { weight: '400', style: 'italic', src: ['./src/assets/fonts/google-sans-flex-latin-400-italic.woff2'] },
+          { weight: '400 700', style: 'normal', src: ['./src/assets/fonts/instrument-sans-latin-wght-normal.woff2'] },
+          { weight: '400 700', style: 'italic', src: ['./src/assets/fonts/instrument-sans-latin-wght-italic.woff2'] },
         ],
       },
     },

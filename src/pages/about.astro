@@ -30,7 +30,7 @@ const lists = [
 >
   <Container class="grid gap-12 pt-12 pb-section md:pt-20 lg:grid-cols-12">
     <div class="flex flex-col gap-10 lg:col-span-7 lg:row-start-1">
-      <h1 class="font-sans text-display font-normal text-spruce motion-safe:animate-rise">
+      <h1 class="font-display text-display text-spruce motion-safe:animate-rise">
         Philosopher, composer, writer
       </h1>
       <div class="flex max-w-[58ch] flex-col gap-6">
@@ -73,9 +73,9 @@ const lists = [
         <dl>
           {items.map((item) => (
             <div class="grid gap-1 border-t border-rule py-5 lg:first:border-t-0 md:grid-cols-[10rem_1fr]">
-              <dt class="pt-1 font-sans text-note text-muted">{item.year}</dt>
+              <dt class="pt-1 text-note text-muted">{item.year}</dt>
               <dd>
-                <strong class="block font-sans font-bold">{item.title}</strong>
+                <strong class="block font-bold">{item.title}</strong>
                 {item.place}
               </dd>
             </div>
@@ -86,7 +86,7 @@ const lists = [
   ))}
   <section class="bg-mist py-section text-spruce" aria-labelledby="contact">
     <Container class="flex flex-col items-start gap-8">
-      <h2 id="contact" class="max-w-[18ch] font-sans text-statement font-normal">
+      <h2 id="contact" class="max-w-[18ch] font-display text-statement">
         Invite me to speak, or start a conversation
       </h2>
       <Action href={`mailto:${site.email}`}>Write to me</Action>

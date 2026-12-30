@@ -6,6 +6,6 @@ interface Props {
 const { id, class: className } = Astro.props;
 ---
 
-<h2 id={id} class:list={["pb-3 font-sans text-eyebrow font-normal text-lagoon uppercase", className]}>
+<h2 id={id} class:list={["pb-3 text-eyebrow text-lagoon uppercase", className]}>
   <slot />
 </h2>
