@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import ViewToggle from "../ui/ViewToggle.astro";
+import VideoPlayer from "../ui/VideoPlayer.astro";
 import VideoRow from "../ui/VideoRow.astro";
 interface Props {
   limit?: number;
@@ -20,3 +21,4 @@ const videos = (await getCollection("videos")).sort((a, b) => a.data.order - b.d
     ))}
   </ul>
 </div>
+<VideoPlayer />

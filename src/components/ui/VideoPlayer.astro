@@ -1,0 +1,41 @@
+<dialog
+  id="player"
+  aria-labelledby="player-title"
+  class="m-0 h-dvh max-h-none w-full max-w-none place-content-center bg-ink/95 p-gutter font-sans text-white opacity-100 transition-opacity duration-200 open:grid starting:open:opacity-0 backdrop:bg-transparent"
+>
+  <div class="w-[min(100vw-2*var(--spacing-gutter),(100dvh-10rem)*16/9,80rem)]">
+    <div class="flex items-center justify-between gap-6 pb-3">
+      <h2 id="player-title" class="text-card font-bold"></h2>
+      <form method="dialog">
+        <button class="flex min-h-11 cursor-pointer items-center gap-2 text-note font-medium opacity-60 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100">
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="size-4 fill-none stroke-current stroke-[1.5]">
+            <path d="M3 3l10 10M13 3L3 13"></path>
+          </svg>
+          Close
+        </button>
+      </form>
+    </div>
+    <div id="player-frame" class="aspect-video bg-black"></div>
+  </div>
+</dialog>
+
+<script>
+  const player = document.querySelector<HTMLDialogElement>("#player")!;
+  const title = player.querySelector("#player-title")!;
+  const frame = player.querySelector("#player-frame")!;
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-video]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const video = document.createElement("iframe");
+    title.textContent = video.title = link.querySelector("h3")!.textContent!;
+    video.className = "size-full";
+    video.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    video.referrerPolicy = "strict-origin-when-cross-origin";
+    video.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+    frame.replaceChildren(video);
+    player.showModal();
+  });
+  player.addEventListener("click", (event) => event.target === player && player.close());
+  player.addEventListener("close", () => frame.replaceChildren());
+</script>

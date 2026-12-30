@@ -15,6 +15,8 @@ const thumbnail = thumbnails[`../../assets/thumbnails/${id}.jpg`]?.default;
 <li class="border-rule list-view:border-t">
   <a
     href={`https://www.youtube.com/watch?v=${id}`}
+    data-video={id}
+    aria-haspopup="dialog"
     class="group relative isolate flex flex-col-reverse justify-end gap-3 transition-colors duration-200 before:absolute before:inset-y-0 before:-inset-x-[50vw] before:-z-10 before:origin-bottom before:scale-y-0 before:bg-oxblood before:transition-transform before:duration-300 before:ease-settle hover:z-10 focus-visible:z-10 grid-view:before:hidden list-view:py-5 list-view:hover:text-white list-view:focus-visible:text-white list-view:hover:before:scale-y-100 list-view:focus-visible:before:scale-y-100 list-view:md:py-6 list-view:md:pr-98"
   >
     <h3 class="max-w-[30ch] font-sans font-bold grid-view:text-card list-view:text-row">{title}</h3>
