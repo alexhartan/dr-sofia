@@ -15,15 +15,15 @@ const current = Astro.url.pathname;
     dark ? "stage-header bg-spruce text-white wide:absolute wide:inset-x-0 wide:bg-transparent" : "text-ink",
   ]}
 >
-  <Container class="flex flex-wrap items-center gap-x-4 py-3 md:py-5">
+  <Container class="flex flex-wrap items-center gap-x-5 py-3 md:py-5 xl:gap-x-8">
     <a href={path("/")} class="flex min-h-11 items-center text-xl font-bold tracking-tight">
       {site.name}
     </a>
     <nav
       aria-label="Main"
-      class="max-sm:-mx-1 max-sm:w-full flex items-center sm:gap-2 sm:before:h-5 sm:before:w-px sm:before:bg-current/30"
+      class="max-sm:-mx-1 max-sm:w-full flex items-center sm:gap-3 xl:gap-6 sm:before:h-5 sm:before:w-px sm:before:bg-current/30"
     >
-      <ul class="flex justify-between max-sm:w-full text-nav font-medium sm:gap-4">
+      <ul class="flex justify-between max-sm:w-full text-nav font-medium sm:gap-1 xl:gap-4">
         {site.nav.map(({ label, href }) => (
           <li>
             <a
