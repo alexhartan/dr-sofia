@@ -7,16 +7,17 @@ interface Props {
 const { class: className } = Astro.props;
 const LEVEL = 470;
 const BALL = 37;
+const LEAN = 10;
 const START = 90;
 const STOP = 615;
 const FRONT = BALL + 2;
 const threads = [
   { rest: 150, wrap: 52 },
-  { rest: 290, wrap: 44 },
-  { rest: 420, wrap: 34 },
-  { rest: 492, wrap: 27, faint: true },
+  { rest: 255, wrap: 45 },
+  { rest: 360, wrap: 38 },
+  { rest: 465, wrap: 29 },
   { rest: 570, wrap: 20 },
-].map((thread, i) => ({ ...thread, lead: FRONT + i * 1.5, pull: STOP + FRONT + i * 1.5 - thread.rest }));
+].map((thread, i) => ({ ...thread, lead: FRONT + i * 3.5, pull: STOP + FRONT + i * 3.5 - thread.rest }));
 const lines = threads.slice(0, -1);
 const edge = threads[threads.length - 1];
 const folds = [
@@ -24,7 +25,8 @@ const folds = [
   { rest: 736, pull: 14, shade: "stroke-sage/40" },
   { rest: 796, pull: 7, shade: "stroke-sage/25" },
 ];
-const press = `--reach: stretch-${threads.length - 1}`;
+const give = (pull: number) => `--give: ${(LEAN / pull).toFixed(4)}`;
+const press = `--reach: stretch-${threads.length - 1}; ${give(edge.pull)}`;
 const travel = (t: number) => START + (1 - (1 - t) ** 4) * (STOP - START);
 const draw = ({ pull, lead, wrap }: (typeof threads)[number]) => strain(pull, lead, 470, 1600, wrap);
 const disc = (x: number, r: number) =>
@@ -50,14 +52,9 @@ const css = [
   preserveAspectRatio="xMidYMid slice"
   role="img"
   aria-label="A scarlet marble presses into a white fabric of vertical lines and stretches it to its limit"
-  class:list={["fill-none", className]}
+  class:list={["membrane fill-none", className]}
 >
   <defs>
-    <linearGradient id="thread" gradientUnits="userSpaceOnUse" x1="0" y1="-520" x2="0" y2="520">
-      <stop class="[stop-color:var(--color-white)]" stop-opacity="0.55"></stop>
-      <stop class="[stop-color:var(--color-white)]" offset="0.5"></stop>
-      <stop class="[stop-color:var(--color-white)]" offset="1" stop-opacity="0.55"></stop>
-    </linearGradient>
     <radialGradient id="press">
       <stop class="[stop-color:var(--color-spruce)]" stop-opacity="0.3"></stop>
       <stop class="[stop-color:var(--color-spruce)]" offset="0.45" stop-opacity="0.09"></stop>
@@ -80,11 +77,10 @@ const css = [
   </defs>
   <g transform={`translate(0 ${LEVEL})`}>
     {lines.map((line, i) => (
-      <g transform={`translate(${line.rest} 0)`} opacity={line.faint ? 0.4 : 1}>
+      <g transform={`translate(${line.rest} 0)`}>
         <path
-          class="tense stroke-2"
-          style={`--reach: stretch-${i}`}
-          stroke="url(#thread)"
+          class="tense stroke-white stroke-2"
+          style={`--reach: stretch-${i}; ${give(line.pull)}`}
           vector-effect="non-scaling-stroke"
           d={draw(line)}
         />
@@ -113,7 +109,7 @@ const css = [
         </g>
       ))}
     </g>
-    <g class="tense" style="--reach: push">
+    <g class="tense shift" style={`--reach: push; --shift: ${LEAN}px`}>
       <g transform={`translate(${STOP} 0)`} clip-path="url(#round)">
         <circle r={BALL} fill="url(#marble)"></circle>
         <path class="fill-oxblood/70" fill-rule="evenodd" d={crescent}></path>
@@ -123,3 +119,14 @@ const css = [
     </g>
   </g>
 </svg>
+
+<script>
+  const fabric = document.querySelector<SVGElement>(".membrane")!;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  Promise.all(fabric.getAnimations({ subtree: true }).map((intro) => intro.finished)).then(() => {
+    addEventListener("pointermove", ({ pointerType, clientX }) => {
+      if (pointerType !== "mouse" || still.matches || scrollY > innerHeight) return;
+      fabric.style.setProperty("--lean", ((clientX / innerWidth) * 2 - 1).toFixed(3));
+    });
+  });
+</script>

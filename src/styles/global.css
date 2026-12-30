@@ -165,6 +165,12 @@
   initial-value: 0;
 }
 
+@property --lean {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @keyframes read {
   from {
     --read: 0;
@@ -208,7 +214,11 @@
   ::view-transition-group(*) {
     animation-duration: 300ms;
   }
+  .membrane {
+    transition: --lean 900ms var(--ease-settle);
+  }
   .tense {
+    scale: calc(1 + var(--lean) * var(--give, 0)) 1;
     animation: var(--reach) 2800ms linear backwards;
   }
   @media (width >= 64rem) and (orientation: landscape) and (height >= 44rem) {
@@ -226,6 +236,9 @@
     .stage-header:has(:focus-visible) {
       position: absolute;
     }
+  }
+  .shift {
+    translate: calc(var(--lean) * var(--shift));
   }
   @supports (animation-timeline: view()) {
     @media not ((width >= 64rem) and (orientation: landscape) and (height >= 44rem)) {
