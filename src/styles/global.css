@@ -67,6 +67,7 @@
     calc(50% - var(--container-page) / 2 + var(--spacing-gutter))
   );
   --spacing-nav: 1.5625rem;
+  --spacing-statement: max(2rem, 50svh - 24.8rem);
   --spacing-section: clamp(5rem, 11vw, 11rem);
   --container-page: 100rem;
 
@@ -136,6 +137,7 @@
   @media (width >= 64rem) {
     :root {
       --spacing-nav: clamp(1.25rem, 7.8125vw - 3.75rem, 2.5rem);
+      --spacing-statement: max(3.33rem, 50svh - 24.8rem);
     }
   }
   html {
@@ -192,6 +194,12 @@
 @keyframes hold {
   to {
     transform: translateY(100dvh);
+  }
+}
+
+@keyframes approach {
+  to {
+    transform: scale(2);
   }
 }
 
@@ -272,11 +280,19 @@
         animation-name: none;
       }
     }
+    .approach {
+      transform-origin: var(--focus);
+      animation: approach ease-in both;
+    }
+    g.approach {
+      animation-timeline: scroll(root);
+      animation-range: 0px 100svh;
+    }
     svg:has(.meet) {
       view-timeline: --dialogue block;
     }
     .unmask {
-      --run: 580svh;
+      --run: 428svh;
       --hold: 50svh;
       --mask: 0svh;
       position: relative;
@@ -332,7 +348,7 @@
     }
     g.domino {
       animation-timeline: --unmask;
-      animation-range: contain 17.24% contain 80.8%;
+      animation-range: contain 23.36% contain 75.04%;
     }
     .unmask-cover {
       animation:
@@ -342,8 +358,8 @@
     div.unmask-cover {
       animation-timeline: --unmask;
       animation-range:
-        contain 17.24% contain 82.76%,
-        contain 82.76% contain 100%;
+        contain 23.36% contain 76.64%,
+        contain 76.64% contain 100%;
     }
     .read {
       --read-eased: var(--read);
