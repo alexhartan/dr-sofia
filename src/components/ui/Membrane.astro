@@ -143,7 +143,7 @@ const css = [
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const intro = fabric
     .getAnimations({ subtree: true })
-    .filter(({ timeline }) => timeline === document.timeline);
+    .filter((animation) => animation instanceof CSSAnimation);
   Promise.all(intro.map(({ finished }) => finished)).then(() => {
     addEventListener("pointermove", ({ pointerType, clientX }) => {
       if (pointerType !== "mouse" || still.matches || scrollY > innerHeight) return;

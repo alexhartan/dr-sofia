@@ -9,13 +9,8 @@ const { dark = false } = Astro.props;
 const current = Astro.url.pathname;
 ---
 
-<header
-  class:list={[
-    "relative z-10",
-    dark ? "stage-header bg-spruce text-white wide:absolute wide:inset-x-0 wide:bg-transparent" : "text-ink",
-  ]}
->
-  <Container class="flex flex-wrap items-baseline gap-x-nav py-3 md:py-5">
+<header class:list={["z-10", dark ? "stage-header absolute inset-x-0 text-white" : "relative text-ink"]}>
+  <Container class:list={["flex flex-wrap items-baseline gap-x-nav py-3 md:py-5", dark && "lift"]}>
     <a href={path("/")} class="flex min-h-11 items-center text-logo font-bold tracking-tight">
       {site.name}
     </a>

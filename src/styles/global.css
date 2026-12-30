@@ -104,7 +104,7 @@
   }
   .hero-glow {
     background: radial-gradient(
-      26rem 17rem at 22% 18rem,
+      26rem 17rem at 22% 25rem,
       var(--color-oxblood),
       color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 45%,
       transparent
@@ -114,7 +114,7 @@
   @media (width >= 48rem) {
     .hero-glow {
       background: radial-gradient(
-        40rem 26rem at 24% 32rem,
+        40rem 26rem at 24% 37.5rem,
         var(--color-oxblood),
         color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 45%,
         transparent
@@ -182,6 +182,30 @@
   initial-value: 0;
 }
 
+@property --zoom {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --zoom-eased {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --lift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --lift-eased {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @keyframes read {
   from {
     --read: 0;
@@ -197,9 +221,15 @@
   }
 }
 
-@keyframes approach {
+@keyframes zoom {
   to {
-    transform: scale(2);
+    --zoom: 1;
+  }
+}
+
+@keyframes lift {
+  to {
+    --lift: 1;
   }
 }
 
@@ -265,34 +295,73 @@
       .stage {
         view-timeline: --stage block;
       }
-      .stage > *,
-      .stage-header {
+      .stage > section {
         animation: hold linear both;
       }
-      .stage > section,
+      .stage-header {
+        animation:
+          lift linear both,
+          hold linear both;
+      }
+      .stage > section[class],
       header.stage-header {
         animation-timeline: --stage;
         animation-range: entry-crossing 100% exit-crossing 99.99%;
       }
-      .stage:has(:focus-visible) > section,
-      body:has(.stage :focus-visible) header.stage-header,
-      header.stage-header:has(:focus-visible) {
-        animation-name: none;
+      div.stage {
+        animation-timeline: scroll(root), --stage;
+        animation-range:
+          0px 100svh,
+          entry-crossing 100% exit-crossing 99.99%;
       }
     }
-    .approach {
-      transform-origin: var(--focus);
-      animation: approach ease-in both;
+    @media (width >= 64rem) and (orientation: landscape) and (height >= 44rem) {
+      .stage-header {
+        animation: lift linear both;
+      }
+      div.stage,
+      header.stage-header {
+        animation-timeline: scroll(root);
+        animation-range: 0px 100svh;
+      }
     }
-    g.approach {
-      animation-timeline: scroll(root);
-      animation-range: 0px 100svh;
+    .stage {
+      animation:
+        zoom ease-in both,
+        lift linear both;
+    }
+    .stage:has(:focus-visible),
+    .stage:has(:focus-visible) > section,
+    body:has(.stage :focus-visible) header.stage-header,
+    header.stage-header:has(:focus-visible) {
+      animation-name: none;
+    }
+    .approach {
+      --zoom-eased: var(--zoom);
+      transform-origin: var(--focus);
+      scale: calc(1 + var(--zoom-eased));
+      transition: --zoom-eased 700ms var(--ease-settle);
+    }
+    .lift {
+      --lift-eased: var(--lift);
+      translate: 0 calc(var(--lift-eased) * -50svh);
+      transition: --lift-eased 700ms var(--ease-settle);
+    }
+    .membrane.lift {
+      transition:
+        --lean 900ms var(--ease-settle),
+        --lift-eased 700ms var(--ease-settle);
+    }
+    @media (width >= 64rem) and (orientation: landscape) {
+      .membrane.lift {
+        translate: none;
+      }
     }
     svg:has(.meet) {
       view-timeline: --dialogue block;
     }
     .unmask {
-      --run: 428svh;
+      --run: 390svh;
       --hold: 50svh;
       --mask: 0svh;
       position: relative;
@@ -348,7 +417,7 @@
     }
     g.domino {
       animation-timeline: --unmask;
-      animation-range: contain 23.36% contain 75.04%;
+      animation-range: contain 25.64% contain 72.9%;
     }
     .unmask-cover {
       animation:
@@ -358,8 +427,8 @@
     div.unmask-cover {
       animation-timeline: --unmask;
       animation-range:
-        contain 23.36% contain 76.64%,
-        contain 76.64% contain 100%;
+        contain 25.64% contain 74.36%,
+        contain 74.36% contain 100%;
     }
     .read {
       --read-eased: var(--read);
