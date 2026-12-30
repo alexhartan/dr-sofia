@@ -19,6 +19,8 @@
   --color-sage: #78a19a;
   --color-oxblood: #a3182f;
   --color-scarlet: #dc1f3a;
+  --color-ember: #ff3e72;
+  --color-garnet: #7f2032;
 
   --font-display: var(--font-prata);
   --font-sans: var(--font-instrument);
@@ -37,6 +39,8 @@
   --text-hero-wide: clamp(3.5rem, 0.25rem + 5.5vw, 6.5rem);
   --text-hero-wide--line-height: 1.06;
   --text-hero-wide--letter-spacing: -0.015em;
+  --text-logo: 1.5625rem;
+  --text-logo--line-height: 1.4;
   --text-nav: min(3.55vw, clamp(0.8125rem, 0.55rem + 1.2vw, 0.9375rem));
   --text-nav--line-height: 1.5;
   --text-card: clamp(0.9375rem, 0.85rem + 0.4vw, 1.1875rem);
@@ -62,6 +66,7 @@
     var(--spacing-gutter),
     calc(50% - var(--container-page) / 2 + var(--spacing-gutter))
   );
+  --spacing-nav: 1.5625rem;
   --spacing-section: clamp(5rem, 11vw, 11rem);
   --container-page: 100rem;
 
@@ -128,6 +133,11 @@
 }
 
 @layer base {
+  @media (width >= 64rem) {
+    :root {
+      --spacing-nav: clamp(1.25rem, 7.8125vw - 3.75rem, 2.5rem);
+    }
+  }
   html {
     scroll-behavior: smooth;
   }

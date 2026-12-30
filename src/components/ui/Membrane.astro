@@ -8,6 +8,17 @@ const { class: className } = Astro.props;
 const LEVEL = 470;
 const BALL = 30;
 const LEAN = 10;
+const GLOW = 2.15;
+const glow = [
+  [1, 0.52],
+  [1.12, 0.48],
+  [1.24, 0.39],
+  [1.39, 0.26],
+  [1.54, 0.16],
+  [1.7, 0.09],
+  [1.88, 0.035],
+  [GLOW, 0],
+];
 const START = 90;
 const STOP = 622;
 const FRONT = BALL + 2;
@@ -57,9 +68,24 @@ const css = [
       <stop class="[stop-color:var(--color-spruce)]" offset="0.45" stop-opacity="0.09"></stop>
       <stop class="[stop-color:var(--color-spruce)]" offset="1" stop-opacity="0"></stop>
     </radialGradient>
-    <radialGradient id="marble" cx="0.36" cy="0.32" r="0.85">
-      <stop class="[stop-color:var(--color-scarlet)]"></stop>
-      <stop class="[stop-color:var(--color-oxblood)]" offset="1"></stop>
+    <radialGradient id="marble" cx="0.325" cy="0.325" r="0.625">
+      <stop class="[stop-color:var(--color-ember)]" offset="0.16"></stop>
+      <stop class="[stop-color:var(--color-scarlet)]" offset="0.42"></stop>
+      <stop class="[stop-color:var(--color-oxblood)]" offset="0.68"></stop>
+      <stop class="[stop-color:var(--color-garnet)]" offset="1"></stop>
+    </radialGradient>
+    <radialGradient id="rim">
+      <stop class="[stop-color:var(--color-scarlet)]" offset="0.8" stop-opacity="0"></stop>
+      <stop class="[stop-color:var(--color-scarlet)]" offset="1" stop-opacity="0.4"></stop>
+    </radialGradient>
+    <radialGradient id="glow">
+      {glow.map(([distance, opacity]) => (
+        <stop
+          class="[stop-color:var(--color-scarlet)]"
+          offset={(distance / GLOW).toFixed(3)}
+          stop-opacity={opacity}
+        ></stop>
+      ))}
     </radialGradient>
     <mask id="fabric" maskUnits="userSpaceOnUse" x="-1000" y="-1600" width="4000" height="3200">
       <path fill="white" d={`M${edge.rest} -1600H3000V1600H${edge.rest}Z`}></path>
@@ -103,7 +129,9 @@ const css = [
       ))}
     </g>
     <g class="tense shift" style={`--reach: push; --shift: ${LEAN}px`}>
+      <circle cx={STOP} r={BALL * GLOW} fill="url(#glow)"></circle>
       <circle cx={STOP} r={BALL} fill="url(#marble)"></circle>
+      <circle cx={STOP} r={BALL} fill="url(#rim)"></circle>
     </g>
   </g>
 </svg>

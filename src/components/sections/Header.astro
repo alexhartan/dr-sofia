@@ -15,21 +15,21 @@ const current = Astro.url.pathname;
     dark ? "stage-header bg-spruce text-white wide:absolute wide:inset-x-0 wide:bg-transparent" : "text-ink",
   ]}
 >
-  <Container class="flex flex-wrap items-center gap-x-5 py-3 md:py-5 xl:gap-x-8">
-    <a href={path("/")} class="flex min-h-11 items-center text-xl font-bold tracking-tight">
+  <Container class="flex flex-wrap items-center gap-x-nav py-3 md:py-5">
+    <a href={path("/")} class="flex min-h-11 items-center text-logo font-bold tracking-tight">
       {site.name}
     </a>
     <nav
       aria-label="Main"
-      class="max-sm:-mx-1 max-sm:w-full flex items-center sm:gap-3 xl:gap-6 sm:before:h-5 sm:before:w-px sm:before:bg-current/30"
+      class="max-sm:-mx-1 max-sm:w-full flex items-center sm:gap-nav sm:before:h-5 sm:before:w-px sm:before:bg-current/30"
     >
-      <ul class="flex justify-between max-sm:w-full text-nav font-medium sm:gap-1 xl:gap-4">
+      <ul class="flex justify-between max-sm:w-full text-nav font-medium sm:gap-nav">
         {site.nav.map(({ label, href }) => (
           <li>
             <a
               href={path(href)}
               aria-current={current === path(href) ? "page" : undefined}
-              class="flex min-h-11 items-center px-1 whitespace-nowrap opacity-60 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:opacity-100 sm:px-2"
+              class="flex min-h-11 items-center px-1 whitespace-nowrap opacity-60 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:opacity-100 sm:px-0"
             >
               {label}
             </a>
