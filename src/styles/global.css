@@ -226,6 +226,12 @@
   }
 }
 
+@keyframes kindle {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes flicker {
   0%,
   100% {
@@ -326,7 +332,12 @@
     }
   }
   .flicker {
-    animation: flicker 5s ease-in-out 2800ms infinite;
+    animation:
+      kindle 2800ms ease-in-out backwards,
+      flicker 5s ease-in-out 2800ms infinite;
+  }
+  .kindle {
+    animation: kindle 2800ms ease-in-out backwards;
   }
   .shift {
     translate: calc(var(--lean) * var(--shift));
