@@ -6,6 +6,7 @@ interface Props {
 }
 const { class: className } = Astro.props;
 const LEVEL = 470;
+const STOP = 622;
 const BALL = 30;
 const LEAN = 10;
 const GLOW = 2.15;
@@ -19,8 +20,25 @@ const glow = [
   [1.88, 0.035],
   [GLOW, 0],
 ];
+const radiance = [
+  [0, 0.85],
+  [0.15, 0.74],
+  [0.3, 0.56],
+  [0.45, 0.37],
+  [0.6, 0.2],
+  [0.75, 0.085],
+  [0.88, 0.02],
+  [1, 0],
+];
+const frame = {
+  viewBox: "0 0 900 1000",
+  preserveAspectRatio: "xMidYMid slice",
+  width: "100%",
+  height: "100%",
+};
+const focus = `--focus: ${STOP}px ${LEVEL}px`;
+const push = `--reach: push; --shift: ${LEAN}px`;
 const START = 90;
-const STOP = 622;
 const FRONT = BALL + 2;
 const threads = [
   { rest: 150, wrap: 52 },
@@ -56,11 +74,9 @@ const css = [
 
 <style is:inline set:html={css}></style>
 <svg
-  viewBox="0 0 900 1000"
-  preserveAspectRatio="xMidYMid slice"
   role="img"
   aria-label="A scarlet marble presses into a white fabric of vertical lines and stretches it to its limit"
-  class:list={["membrane fill-none", className]}
+  class:list={["membrane overflow-visible fill-none", className]}
 >
   <defs>
     <radialGradient id="press">
@@ -87,6 +103,11 @@ const css = [
         ></stop>
       ))}
     </radialGradient>
+    <radialGradient id="radiance">
+      {radiance.map(([offset, opacity]) => (
+        <stop class="[stop-color:var(--color-oxblood)]" offset={offset} stop-opacity={opacity}></stop>
+      ))}
+    </radialGradient>
     <mask id="fabric" maskUnits="userSpaceOnUse" x="-1000" y="-1600" width="4000" height="3200">
       <path fill="white" d={`M${edge.rest} -1600H3000V1600H${edge.rest}Z`}></path>
       <g transform={`translate(${edge.rest} 0)`}>
@@ -94,48 +115,57 @@ const css = [
       </g>
     </mask>
   </defs>
-  <g class="approach" style={`--focus: ${STOP}px ${LEVEL}px`}>
-    <g transform={`translate(0 ${LEVEL})`}>
-      {lines.map((line, i) => (
-        <g transform={`translate(${line.rest} 0)`}>
-          <path
-            class="tense stroke-white stroke-2"
-            style={`--reach: stretch-${i}; ${give(line.pull)}`}
-            vector-effect="non-scaling-stroke"
-            d={draw(line)}
-          />
-        </g>
-      ))}
-      <g mask="url(#fabric)">
-        <path class="fill-white" d="M0 -1600H3000V1600H0Z"></path>
-        <g transform={`translate(${edge.rest} 0)`}>
-          <ellipse
-            class="tense"
-            style={press}
-            cx={STOP + BALL - edge.rest}
-            rx="150"
-            ry="330"
-            fill="url(#press)"
-          ></ellipse>
-        </g>
-        {folds.map(({ rest, pull, shade }) => (
-          <g transform={`translate(${rest} 0)`}>
+  <svg {...frame} class="overflow-visible">
+    <g class="approach" style={focus}>
+      <g class="tense shift" style={push}>
+        <circle cx={STOP} cy={LEVEL} r="440" fill="url(#radiance)"></circle>
+      </g>
+    </g>
+  </svg>
+  <svg {...frame} class="overflow-hidden wide:overflow-visible">
+    <g class="approach" style={focus}>
+      <g transform={`translate(0 ${LEVEL})`}>
+        {lines.map((line, i) => (
+          <g transform={`translate(${line.rest} 0)`}>
             <path
-              class:list={["tense", shade]}
-              style={press}
+              class="tense stroke-white stroke-2"
+              style={`--reach: stretch-${i}; ${give(line.pull)}`}
               vector-effect="non-scaling-stroke"
-              d={`M0 -1600V-360C0 -190 ${pull} -130 ${pull} 0S0 190 0 360V1600`}
+              d={draw(line)}
             />
           </g>
         ))}
-      </g>
-      <g class="tense shift" style={`--reach: push; --shift: ${LEAN}px`}>
-        <circle cx={STOP} r={BALL * GLOW} fill="url(#glow)"></circle>
-        <circle cx={STOP} r={BALL} fill="url(#marble)"></circle>
-        <circle cx={STOP} r={BALL} fill="url(#rim)"></circle>
+        <g mask="url(#fabric)">
+          <path class="fill-white" d="M0 -1600H3000V1600H0Z"></path>
+          <g transform={`translate(${edge.rest} 0)`}>
+            <ellipse
+              class="tense"
+              style={press}
+              cx={STOP + BALL - edge.rest}
+              rx="150"
+              ry="330"
+              fill="url(#press)"
+            ></ellipse>
+          </g>
+          {folds.map(({ rest, pull, shade }) => (
+            <g transform={`translate(${rest} 0)`}>
+              <path
+                class:list={["tense", shade]}
+                style={press}
+                vector-effect="non-scaling-stroke"
+                d={`M0 -1600V-360C0 -190 ${pull} -130 ${pull} 0S0 190 0 360V1600`}
+              />
+            </g>
+          ))}
+        </g>
+        <g class="tense shift" style={push}>
+          <circle cx={STOP} r={BALL * GLOW} fill="url(#glow)"></circle>
+          <circle cx={STOP} r={BALL} fill="url(#marble)"></circle>
+          <circle cx={STOP} r={BALL} fill="url(#rim)"></circle>
+        </g>
       </g>
     </g>
-  </g>
+  </svg>
 </svg>
 
 <script>

@@ -11,7 +11,7 @@ const current = Astro.url.pathname;
 
 <header class:list={["top-0 z-30", dark ? "masthead fixed inset-x-0" : "sticky bg-white text-spruce"]}>
   <Container class="flex flex-wrap items-baseline gap-x-nav py-3 md:py-5">
-    <a href={path("/")} class="flex min-h-11 items-center text-logo font-bold tracking-tight">
+    <a href={path("/")} class="flex min-h-11 items-center font-display text-logo font-bold">
       {site.name}
     </a>
     <nav

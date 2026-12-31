@@ -129,35 +129,6 @@
       animation-range: 0px 1px;
     }
   }
-  .hero-glow {
-    background: radial-gradient(
-      26rem 17rem at 22% 25rem,
-      var(--color-oxblood),
-      color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 45%,
-      transparent
-    );
-    opacity: 0.8;
-  }
-  @media (width >= 48rem) {
-    .hero-glow {
-      background: radial-gradient(
-        40rem 26rem at 24% 37.5rem,
-        var(--color-oxblood),
-        color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 45%,
-        transparent
-      );
-    }
-  }
-  @media (width >= 64rem) and (orientation: landscape) {
-    .hero-glow {
-      background: radial-gradient(
-        72svh 92svh at 60% 118%,
-        var(--color-oxblood),
-        color-mix(in oklab, var(--color-oxblood) 40%, var(--color-ink)) 50%,
-        transparent
-      );
-    }
-  }
 }
 
 @layer base {
@@ -173,7 +144,7 @@
   }
   @media (width >= 64rem) {
     :root {
-      --spacing-nav: clamp(1.25rem, 7.8125vw - 3.75rem, 2.5rem);
+      --spacing-nav: clamp(1.25rem, 9.8vw - 5.34rem, 2.5rem);
     }
   }
   html {
