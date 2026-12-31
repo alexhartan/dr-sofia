@@ -229,37 +229,37 @@
 @keyframes flicker {
   0%,
   100% {
-    opacity: 0.62;
+    opacity: 0.67;
   }
   9% {
-    opacity: 0.86;
+    opacity: 0.76;
   }
   17% {
-    opacity: 0.5;
+    opacity: 0.59;
   }
   28% {
-    opacity: 0.94;
+    opacity: 0.81;
   }
   36% {
-    opacity: 0.7;
+    opacity: 0.69;
   }
   43% {
-    opacity: 0.82;
+    opacity: 0.75;
   }
   55% {
-    opacity: 0.36;
+    opacity: 0.52;
   }
   66% {
-    opacity: 0.78;
+    opacity: 0.73;
   }
   73% {
-    opacity: 0.54;
+    opacity: 0.61;
   }
   84% {
-    opacity: 0.9;
+    opacity: 0.79;
   }
   92% {
-    opacity: 0.44;
+    opacity: 0.56;
   }
 }
 
@@ -326,7 +326,7 @@
     }
   }
   .flicker {
-    animation: flicker 5s ease-in-out infinite;
+    animation: flicker 5s ease-in-out 2800ms infinite;
   }
   .shift {
     translate: calc(var(--lean) * var(--shift));
