@@ -73,56 +73,56 @@ const css = [
 ---
 
 <style is:inline set:html={css}></style>
-<svg
+<div
   role="img"
   aria-label="A scarlet marble presses into a white fabric of vertical lines and stretches it to its limit"
-  class:list={["membrane overflow-visible fill-none", className]}
+  class:list={["membrane relative", className]}
 >
-  <defs>
-    <radialGradient id="press">
-      <stop class="[stop-color:var(--color-spruce)]" stop-opacity="0.3"></stop>
-      <stop class="[stop-color:var(--color-spruce)]" offset="0.45" stop-opacity="0.09"></stop>
-      <stop class="[stop-color:var(--color-spruce)]" offset="1" stop-opacity="0"></stop>
-    </radialGradient>
-    <radialGradient id="marble" cx="0.325" cy="0.325" r="0.625">
-      <stop class="[stop-color:var(--color-ember)]" offset="0.16"></stop>
-      <stop class="[stop-color:var(--color-scarlet)]" offset="0.42"></stop>
-      <stop class="[stop-color:var(--color-oxblood)]" offset="0.68"></stop>
-      <stop class="[stop-color:var(--color-garnet)]" offset="1"></stop>
-    </radialGradient>
-    <radialGradient id="rim">
-      <stop class="[stop-color:var(--color-scarlet)]" offset="0.8" stop-opacity="0"></stop>
-      <stop class="[stop-color:var(--color-scarlet)]" offset="1" stop-opacity="0.4"></stop>
-    </radialGradient>
-    <radialGradient id="glow">
-      {glow.map(([distance, opacity]) => (
-        <stop
-          class="[stop-color:var(--color-scarlet)]"
-          offset={(distance / GLOW).toFixed(3)}
-          stop-opacity={opacity}
-        ></stop>
-      ))}
-    </radialGradient>
-    <radialGradient id="radiance">
-      {radiance.map(([offset, opacity]) => (
-        <stop class="[stop-color:var(--color-oxblood)]" offset={offset} stop-opacity={opacity}></stop>
-      ))}
-    </radialGradient>
-    <mask id="fabric" maskUnits="userSpaceOnUse" x="-1000" y="-1600" width="4000" height="3200">
-      <path fill="white" d={`M${edge.rest} -1600H3000V1600H${edge.rest}Z`}></path>
-      <g transform={`translate(${edge.rest} 0)`}>
-        <path class="tense" style={press} fill="black" d={`${draw(edge)}H-20V-1600Z`}></path>
-      </g>
-    </mask>
-  </defs>
-  <svg {...frame} class="overflow-visible">
+  <svg {...frame} class="flicker absolute inset-0 overflow-visible">
     <g class="approach" style={focus}>
       <g class="tense shift" style={push}>
-        <circle cx={STOP} cy={LEVEL} r="440" fill="url(#radiance)"></circle>
+        <circle cx={STOP} cy={LEVEL} r="880" fill="url(#radiance)"></circle>
       </g>
     </g>
   </svg>
-  <svg {...frame} class="overflow-hidden wide:overflow-visible">
+  <svg {...frame} class="absolute inset-0 overflow-hidden fill-none wide:overflow-visible">
+    <defs>
+      <radialGradient id="press">
+        <stop class="[stop-color:var(--color-spruce)]" stop-opacity="0.3"></stop>
+        <stop class="[stop-color:var(--color-spruce)]" offset="0.45" stop-opacity="0.09"></stop>
+        <stop class="[stop-color:var(--color-spruce)]" offset="1" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="marble" cx="0.325" cy="0.325" r="0.625">
+        <stop class="[stop-color:var(--color-ember)]" offset="0.16"></stop>
+        <stop class="[stop-color:var(--color-scarlet)]" offset="0.42"></stop>
+        <stop class="[stop-color:var(--color-oxblood)]" offset="0.68"></stop>
+        <stop class="[stop-color:var(--color-garnet)]" offset="1"></stop>
+      </radialGradient>
+      <radialGradient id="rim">
+        <stop class="[stop-color:var(--color-scarlet)]" offset="0.8" stop-opacity="0"></stop>
+        <stop class="[stop-color:var(--color-scarlet)]" offset="1" stop-opacity="0.4"></stop>
+      </radialGradient>
+      <radialGradient id="glow">
+        {glow.map(([distance, opacity]) => (
+          <stop
+            class="[stop-color:var(--color-scarlet)]"
+            offset={(distance / GLOW).toFixed(3)}
+            stop-opacity={opacity}
+          ></stop>
+        ))}
+      </radialGradient>
+      <radialGradient id="radiance">
+        {radiance.map(([offset, opacity]) => (
+          <stop class="[stop-color:var(--color-oxblood)]" offset={offset} stop-opacity={opacity}></stop>
+        ))}
+      </radialGradient>
+      <mask id="fabric" maskUnits="userSpaceOnUse" x="-1000" y="-1600" width="4000" height="3200">
+        <path fill="white" d={`M${edge.rest} -1600H3000V1600H${edge.rest}Z`}></path>
+        <g transform={`translate(${edge.rest} 0)`}>
+          <path class="tense" style={press} fill="black" d={`${draw(edge)}H-20V-1600Z`}></path>
+        </g>
+      </mask>
+    </defs>
     <g class="approach" style={focus}>
       <g transform={`translate(0 ${LEVEL})`}>
         {lines.map((line, i) => (
@@ -166,14 +166,19 @@ const css = [
       </g>
     </g>
   </svg>
-</svg>
+</div>
 
 <script>
-  const fabric = document.querySelector<SVGElement>(".membrane")!;
+  const fabric = document.querySelector<HTMLElement>(".membrane")!;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const intro = fabric
     .getAnimations({ subtree: true })
-    .filter((animation) => animation instanceof CSSAnimation && animation.timeline === document.timeline);
+    .filter(
+      (animation) =>
+        animation instanceof CSSAnimation &&
+        animation.timeline === document.timeline &&
+        animation.animationName !== "flicker",
+    );
   Promise.all(intro.map(({ finished }) => finished)).then(() => {
     addEventListener("pointermove", ({ pointerType, clientX }) => {
       if (pointerType !== "mouse" || still.matches || scrollY > innerHeight) return;
