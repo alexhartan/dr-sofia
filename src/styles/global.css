@@ -5,6 +5,12 @@
 @custom-variant list-view (.videos:not(:has([value="grid"]:checked)) &);
 @custom-variant grid-view (.videos:has([value="grid"]:checked) &);
 
+@theme inline {
+  --animate-rise: rise 1400ms var(--ease-settle) var(--delay, 0ms) backwards;
+  --animate-unveil: unveil 1200ms linear var(--delay, 0ms) backwards;
+  --animate-reveal: reveal 1200ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards;
+}
+
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
@@ -73,8 +79,19 @@
   --container-page: 100rem;
 
   --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --animate-rise: rise 1400ms var(--ease-settle) var(--delay, 0ms) backwards;
 
+  @keyframes unveil {
+    from,
+    to {
+      clip-path: inset(-0.1em -0.1em -0.16em);
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 50%;
+    }
+  }
   @keyframes rise {
     from {
       opacity: 0;

@@ -3,16 +3,23 @@ import site from "../../content/site.json";
 import Action from "../ui/Action.astro";
 import Container from "../ui/Container.astro";
 import Membrane from "../ui/Membrane.astro";
+const rows = ["Piercing through", "established norms"];
 ---
 
 <div class="stage">
   <section class="relative isolate overflow-hidden flex flex-col min-h-svh bg-spruce pt-header text-white wide:justify-center wide:pt-0">
     <Membrane class="lift -z-10 h-64 w-full grow md:h-112 wide:absolute wide:inset-y-0 wide:right-0 wide:h-full wide:w-3/8 wide:min-[85rem]:w-1/2" />
     <Container class="lift flex flex-col items-start gap-6 pt-8 pb-12 md:pb-16 wide:py-24 xl:gap-7">
-      <h1 class="max-w-[15ch] font-display text-hero wide:text-hero-wide motion-safe:animate-rise">
-        Piercing through established norms
+      <h1 class="max-w-[15ch] font-display text-hero wide:text-hero-wide">
+        {rows.map((row, i) => (
+          <Fragment>
+            <span class="inline-block motion-safe:animate-unveil" style={`--delay: ${250 + i * 120}ms`}>
+              <span class="inline-block motion-safe:animate-reveal">{row}</span>
+            </span>{" "}
+          </Fragment>
+        ))}
       </h1>
-      <div class="flex max-w-[54ch] flex-col gap-4 motion-safe:animate-rise" style="--delay: 240ms">
+      <div class="flex max-w-[54ch] flex-col gap-4 motion-safe:animate-rise" style="--delay: 550ms">
         <p>
           I decode the power plays hidden in language, from institutional gaslighting to sophisticated
           manipulation, with academic rigor and without judgement. Truth-tellers and curious minds, join me in
@@ -22,7 +29,7 @@ import Membrane from "../ui/Membrane.astro";
           {site.fullName} (Ph.D.), philosopher, composer, and writer.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-3 motion-safe:animate-rise" style="--delay: 480ms">
+      <div class="flex flex-wrap items-center gap-3 motion-safe:animate-rise" style="--delay: 670ms">
         <Action href="/video-essays/">Watch my video essays</Action>
         <Action href="/consultations/" variant="quiet">
           Book a consultation
